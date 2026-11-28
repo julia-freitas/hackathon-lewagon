@@ -17,7 +17,7 @@
         <% HelpRequest::KINDS.each do |key, info| %>
           <label class="help-kind" style="--kind-color: <%= info[:color] %>">
             <%= f.radio_button :kind, key, required: true %>
-            <span><b><%= info[:icon] %></b><%= info[:label] %></span>
+            <span><b><%= icon(info[:icon]) %></b><%= info[:label] %></span>
           </label>
         <% end %>
       </div>
@@ -42,7 +42,7 @@
 
     <%= f.hidden_field :latitude, data: { geolocation_target: "latitude" } %>
     <%= f.hidden_field :longitude, data: { geolocation_target: "longitude" } %>
-    <p class="small text-muted" data-geolocation-target="status">📍 Obtendo sua localização…</p>
+    <p class="small text-muted" data-geolocation-target="status"><%= icon(:pin) %> Obtendo sua localização…</p>
 
     <%= f.submit "Enviar pedido", class: "btn btn-danger btn-lg w-100",
           data: { geolocation_target: "submit", turbo_submits_with: "Enviando…" } %>

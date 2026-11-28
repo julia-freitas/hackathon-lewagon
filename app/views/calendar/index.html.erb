@@ -11,7 +11,7 @@
         <% if forecast %>
           <%= link_to forecast_path(forecast), class: "tm-dia scope2-day-card" do %>
             <span class="tm-faixa <%= forecast.level %>-bg" aria-hidden="true"></span>
-            <span class="icone" aria-hidden="true"><%= forecast_icon(forecast) %></span>
+            <span class="icone" aria-hidden="true"><%= icon(forecast_icon(forecast)) %></span>
             <span>
               <span class="titulo"><%= day_label(date) %> · <%= l(date, format: "%d/%m") %></span>
               <span class="resumo"><%= forecast_phrase(forecast) %>, <%= forecast.temp_min.to_i %>° a <%= forecast.temp_max.to_i %>°</span>
@@ -21,7 +21,7 @@
         <% else %>
           <div class="tm-dia scope2-day-card">
             <span class="tm-faixa" aria-hidden="true"></span>
-            <span class="icone" aria-hidden="true">❔</span>
+            <span class="icone" aria-hidden="true"><%= icon(:question) %></span>
             <span><span class="titulo"><%= day_label(date) %> · <%= l(date, format: "%d/%m") %></span><span class="resumo">Sem previsão ainda</span></span>
             <span></span>
           </div>
@@ -30,6 +30,6 @@
     <% end %>
   </ul>
 
-  <button class="tm-botao leve" type="button" data-action="speak#say">🔊 Ouvir</button>
+  <button class="tm-botao leve" type="button" data-action="speak#say"><%= icon(:volume) %> Ouvir</button>
   <p class="tm-rodape">Toque num dia para ver o que fazer.</p>
 </div>

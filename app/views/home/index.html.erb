@@ -3,7 +3,7 @@
   <header class="tm-topo">
     <div>
       <h1 class="tm-marca">Alerta <span>Clima</span></h1>
-      <p class="tm-local">📍 <%= @neighborhood&.name || "Sem bairro" %>, Rio de Janeiro</p>
+      <p class="tm-local"><%= icon(:pin) %> <%= @neighborhood&.name || "Sem bairro" %>, Rio de Janeiro</p>
     </div>
     <%= link_to "Trocar local", edit_user_registration_path, class: "tm-trocar" %>
   </header>
@@ -12,7 +12,7 @@
     <%# 1. Hoje: sempre aberto %>
     <section class="tm-hoje <%= @today.level %>" aria-label="Tempo de hoje">
       <div class="linha">
-        <div class="icone" aria-hidden="true"><%= forecast_icon(@today) %></div>
+        <div class="icone" aria-hidden="true"><%= icon(forecast_icon(@today)) %></div>
         <div>
           <span class="selo"><%= level_word(@today.level) %></span>
           <h2><%= forecast_phrase(@today) %></h2>
@@ -28,9 +28,9 @@
 
   <%# 2. Ligar: sempre visível %>
   <nav class="tm-ligar" aria-label="Ligar para emergência">
-    <% [["199", "Defesa Civil", "🛟"], ["193", "Bombeiros", "🚒"], ["192", "SAMU", "🚑"]].each do |numero, nome, icone| %>
+    <% [["199", "Defesa Civil", :sos], ["193", "Bombeiros", :car], ["192", "SAMU", :health]].each do |numero, nome, icone| %>
       <a href="tel:<%= numero %>" aria-label="Ligar para <%= nome %>, <%= numero %>">
-        <span aria-hidden="true"><%= icone %></span><%= numero %><small><%= nome %></small>
+        <span aria-hidden="true"><%= icon(icone) %></span><%= numero %><small><%= nome %></small>
       </a>
     <% end %>
   </nav>
@@ -40,7 +40,7 @@
     <details class="tm-card tm-alerta" data-controller="speak">
       <summary>
         <span class="tm-faixa <%= @alert.level %>-bg" aria-hidden="true"></span>
-        <span class="icone" aria-hidden="true">⚠️</span>
+        <span class="icone" aria-hidden="true"><%= icon(:warning) %></span>
         <span>
           <span class="titulo"><%= alert_title(@alert) %></span>
           <span class="resumo"><%= day_label(@alert.starts_on) %> · <%= level_word(@alert.level) %></span>
@@ -54,12 +54,12 @@
           <p><strong>Onde:</strong> <%= @alert.neighborhood.name %></p>
           <p>Se a Defesa Civil mandar outro aviso, siga o aviso oficial.</p>
         </div>
-        <button class="tm-botao leve" type="button" data-action="speak#say">🔊 Ouvir</button>
+        <button class="tm-botao leve" type="button" data-action="speak#say"><%= icon(:volume) %> Ouvir</button>
       </div>
     </details>
   <% else %>
     <section class="tm-sem-alerta tm-alerta" role="status">
-      <span class="icone" aria-hidden="true">✅</span>
+      <span class="icone" aria-hidden="true"><%= icon(:check) %></span>
       <span><strong>Nenhum alerta para hoje ou amanhã.</strong><br>Continue acompanhando por aqui.</span>
     </section>
   <% end %>
@@ -67,7 +67,7 @@
   <%# 4. O que fazer agora: começa aberto %>
   <details class="tm-card" open data-controller="speak">
     <summary>
-      <span class="icone" aria-hidden="true">✅</span>
+      <span class="icone" aria-hidden="true"><%= icon(:check) %></span>
       <span>
         <span class="titulo">O que fazer agora</span>
         <span class="resumo">3 passos simples</span>
@@ -77,11 +77,11 @@
     <div class="tm-conteudo">
       <ol class="tm-passos" data-speak-target="text">
         <% what_to_do(@alert ? @forecasts.find { |f| f.date == @alert.starts_on } || @today : @today).each_with_index do |(icone, texto), i| %>
-          <li><span class="num"><%= i + 1 %></span><span class="icone" aria-hidden="true"><%= icone %></span><span><%= texto %></span></li>
+          <li><span class="num"><%= i + 1 %></span><span class="icone" aria-hidden="true"><%= icon(icone) %></span><span><%= texto %></span></li>
         <% end %>
       </ol>
-      <button class="tm-botao leve" type="button" data-action="speak#say">🔊 Ouvir</button>
-      <%= link_to "🎒 Meu checklist de emergência", checklist_path, class: "tm-botao principal" %>
+      <button class="tm-botao leve" type="button" data-action="speak#say"><%= icon(:volume) %> Ouvir</button>
+      <%= link_to safe_join([icon(:bag), "Meu checklist de emergência"], " "), checklist_path, class: "tm-botao principal" %>
     </div>
   </details>
 
@@ -89,7 +89,7 @@
   <% if @forecasts.any? %>
     <details class="tm-card" data-controller="speak">
       <summary>
-        <span class="icone" aria-hidden="true">📅</span>
+        <span class="icone" aria-hidden="true"><%= icon(:calendar) %></span>
         <span>
           <span class="titulo">Próximos 7 dias</span>
           <span class="tm-bolinhas" aria-label="Cores dos próximos dias">
@@ -104,14 +104,14 @@
             <li>
               <%= link_to forecast_path(f) do %>
                 <strong><%= day_label(f.date) %></strong>
-                <span class="icone" aria-hidden="true"><%= forecast_icon(f) %></span>
+                <span class="icone" aria-hidden="true"><%= icon(forecast_icon(f)) %></span>
                 <span><%= forecast_phrase(f) %>, até <%= f.temp_max.to_i %>°</span>
                 <span class="nivel <%= f.level %>-bg"><%= level_word(f.level) %></span>
               <% end %>
             </li>
           <% end %>
         </ul>
-        <button class="tm-botao leve" type="button" data-action="speak#say">🔊 Ouvir</button>
+        <button class="tm-botao leve" type="button" data-action="speak#say"><%= icon(:volume) %> Ouvir</button>
       </div>
     </details>
   <% end %>
@@ -119,7 +119,7 @@
   <%# 6. Ajuda entre vizinhos %>
   <details class="tm-card">
     <summary>
-      <span class="icone" aria-hidden="true">🤝</span>
+      <span class="icone" aria-hidden="true"><%= icon(:people) %></span>
       <span>
         <span class="titulo">Pedir ou oferecer ajuda</span>
         <span class="resumo"><%= @open_requests_count.to_i %> <%= @open_requests_count.to_i == 1 ? "pedido aberto" : "pedidos abertos" %></span>
@@ -127,8 +127,8 @@
       <span class="seta" aria-hidden="true">›</span>
     </summary>
     <div class="tm-conteudo">
-      <%= link_to "🆘 Preciso de ajuda", new_help_request_path, class: "tm-botao alerta" %>
-      <%= link_to "🙋 Quero ajudar", help_requests_path, class: "tm-botao principal" %>
+      <%= link_to safe_join([icon(:sos), "Preciso de ajuda"], " "), new_help_request_path, class: "tm-botao alerta" %>
+      <%= link_to safe_join([icon(:people), "Quero ajudar"], " "), help_requests_path, class: "tm-botao principal" %>
       <p>Sua localização aparece só de forma aproximada. Em risco de vida, ligue 193.</p>
     </div>
   </details>
@@ -136,7 +136,7 @@
   <%# 7. Mural do bairro %>
   <details class="tm-card">
     <summary>
-      <span class="icone" aria-hidden="true">📢</span>
+      <span class="icone" aria-hidden="true"><%= icon(:megaphone) %></span>
       <span>
         <span class="titulo">Mural do bairro</span>
         <span class="resumo"><%= @posts_count.to_i %> <%= @posts_count.to_i == 1 ? "aviso de vizinho" : "avisos de vizinhos" %></span>
@@ -148,7 +148,7 @@
         <ul class="tm-lista">
           <% @posts.each do |post| %>
             <li>
-              <span class="icone" aria-hidden="true"><%= post.photo.attached? ? "📷" : "💬" %></span>
+              <span class="icone" aria-hidden="true"><%= icon(post.photo.attached? ? :camera : :message) %></span>
               <span><%= truncate(post.content, length: 80) %><span class="detalhe"><%= post.user.username %> · há <%= time_ago_in_words(post.created_at) %></span></span>
             </li>
           <% end %>
@@ -156,7 +156,7 @@
       <% else %>
         <p>Nenhum aviso ainda.</p>
       <% end %>
-      <%= link_to "📷 Avisar o bairro", new_post_path, class: "tm-botao principal" %>
+      <%= link_to safe_join([icon(:camera), "Avisar o bairro"], " "), new_post_path, class: "tm-botao principal" %>
       <%= link_to "Ver o mural", posts_path, class: "tm-botao leve" %>
     </div>
   </details>
@@ -164,7 +164,7 @@
   <%# 8. Abrigos perto %>
   <details class="tm-card">
     <summary>
-      <span class="icone" aria-hidden="true">🏠</span>
+      <span class="icone" aria-hidden="true"><%= icon(:shelter) %></span>
       <span>
         <span class="titulo">Abrigos perto</span>
         <span class="resumo">
@@ -181,12 +181,12 @@
       <ul class="tm-lista">
         <% Array(@shelters).each do |shelter| %>
           <li>
-            <span class="icone" aria-hidden="true">🏫</span>
+            <span class="icone" aria-hidden="true"><%= icon(:shelter) %></span>
             <span><%= shelter.name %><span class="detalhe"><%= distance_label(shelter.distance_km_to(@neighborhood.latitude, @neighborhood.longitude)) %> · <%= link_to "como chegar", shelter.directions_url, target: "_blank", rel: "noopener" %></span></span>
           </li>
         <% end %>
       </ul>
-      <%= link_to "🗺️ Abrir o mapa", map_path, class: "tm-botao principal" %>
+      <%= link_to safe_join([icon(:map), "Abrir o mapa"], " "), map_path, class: "tm-botao principal" %>
     </div>
   </details>
 

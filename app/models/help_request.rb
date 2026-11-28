@@ -5,12 +5,12 @@ class HelpRequest < ApplicationRecord
   BLUR_METERS = 120
 
   KINDS = {
-    "resgate" => { label: "Resgate", icon: "🚤", color: "#d7263d" },
-    "abrigo" => { label: "Abrigo", icon: "🏠", color: "#e67e22" },
-    "agua_comida" => { label: "Água e comida", icon: "🥫", color: "#2b7cff" },
-    "saude" => { label: "Saúde / remédio", icon: "💊", color: "#8e44ad" },
-    "transporte" => { label: "Transporte", icon: "🚗", color: "#16a085" },
-    "outro" => { label: "Outro", icon: "🤝", color: "#5d6b78" }
+    "resgate" => { label: "Resgate", icon: :sos, color: "#d7263d" },
+    "abrigo" => { label: "Abrigo", icon: :shelter, color: "#e67e22" },
+    "agua_comida" => { label: "Água e comida", icon: :water, color: "#2b7cff" },
+    "saude" => { label: "Saúde / remédio", icon: :health, color: "#8e44ad" },
+    "transporte" => { label: "Transporte", icon: :car, color: "#16a085" },
+    "outro" => { label: "Outro", icon: :people, color: "#5d6b78" }
   }.freeze
 
   # Escopo do projeto: Estado do Rio de Janeiro (retângulo aproximado do estado).

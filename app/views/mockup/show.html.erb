@@ -9,6 +9,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Alerta Clima (mockup)</title>
   <style>
+    .app-icon { display: inline-block; vertical-align: -0.125em; flex-shrink: 0; }
+    .icone > .app-icon { display: block; }
     :root {
       --fundo: #f3f5f8;
       --card: #ffffff;
@@ -122,7 +124,7 @@
   <header class="topo">
     <div>
       <h1 class="marca">Alerta <span>Clima</span></h1>
-      <p class="local">📍 <%= @local %></p>
+      <p class="local"><%= icon(:pin) %> <%= @local %></p>
     </div>
     <button class="trocar" type="button">Trocar local</button>
   </header>
@@ -130,7 +132,7 @@
   <%# 1. O dia de hoje: sempre aberto, é a resposta principal %>
   <section class="hoje <%= @hoje[:nivel] %>" aria-label="Tempo de hoje">
     <div class="linha">
-      <div class="icone" aria-hidden="true"><%= @hoje[:icone] %></div>
+        <div class="icone" aria-hidden="true"><%= icon(@hoje[:icone]) %></div>
       <div>
         <span class="selo"><%= nomes_nivel[@hoje[:nivel]] %></span>
         <h2><%= @hoje[:frase] %></h2>
@@ -147,7 +149,7 @@
   <nav class="ligar" aria-label="Ligar para emergência">
     <% @telefones.each do |tel| %>
       <a href="tel:<%= tel[:numero] %>" aria-label="Ligar para <%= tel[:nome] %>, <%= tel[:numero] %>">
-        <span aria-hidden="true"><%= tel[:icone] %></span>
+        <span aria-hidden="true"><%= icon(tel[:icone]) %></span>
         <%= tel[:numero] %>
         <small><%= tel[:nome] %></small>
       </a>
@@ -158,7 +160,7 @@
   <details class="card">
     <summary>
       <span class="faixa <%= @alerta_oficial[:nivel] %>" aria-hidden="true"></span>
-      <span class="icone" aria-hidden="true">⚠️</span>
+      <span class="icone" aria-hidden="true"><%= icon(:warning) %></span>
       <span>
         <span class="titulo">Alerta de <%= @alerta_oficial[:titulo].downcase %></span>
         <span class="resumo"><%= @alerta_oficial[:quando] %></span>
@@ -170,14 +172,14 @@
       <p><strong>Quando:</strong> <%= @alerta_oficial[:quando] %></p>
       <p><strong>Onde:</strong> <%= @alerta_oficial[:area] %></p>
       <p>Este aviso é da Defesa Civil e vale mais do que a previsão do app.</p>
-      <button class="botao leve" type="button" data-ouvir>🔊 Ouvir</button>
+      <button class="botao leve" type="button" data-ouvir><%= icon(:volume) %> Ouvir</button>
     </div>
   </details>
 
   <%# 4. O que fazer agora %>
   <details class="card" open>
     <summary>
-      <span class="icone" aria-hidden="true">✅</span>
+      <span class="icone" aria-hidden="true"><%= icon(:check) %></span>
       <span>
         <span class="titulo">O que fazer agora</span>
         <span class="resumo">3 passos simples</span>
@@ -189,19 +191,19 @@
         <% @o_que_fazer.each_with_index do |passo, i| %>
           <li>
             <span class="num"><%= i + 1 %></span>
-            <span class="icone" aria-hidden="true"><%= passo[:icone] %></span>
+            <span class="icone" aria-hidden="true"><%= icon(passo[:icone]) %></span>
             <span><%= passo[:texto] %></span>
           </li>
         <% end %>
       </ol>
-      <button class="botao leve" type="button" data-ouvir>🔊 Ouvir</button>
+      <button class="botao leve" type="button" data-ouvir><%= icon(:volume) %> Ouvir</button>
     </div>
   </details>
 
   <%# 5. Próximos 7 dias %>
   <details class="card">
     <summary>
-      <span class="icone" aria-hidden="true">📅</span>
+      <span class="icone" aria-hidden="true"><%= icon(:calendar) %></span>
       <span>
         <span class="titulo">Próximos 7 dias</span>
         <span class="bolinhas" aria-label="Cores dos próximos dias">
@@ -215,20 +217,20 @@
         <% @semana.each do |d| %>
           <li>
             <strong><%= d[:dia] %></strong>
-            <span class="icone" aria-hidden="true"><%= d[:icone] %></span>
+            <span class="icone" aria-hidden="true"><%= icon(d[:icone]) %></span>
             <span><%= d[:frase] %>, até <%= d[:max] %>°</span>
             <span class="nivel <%= d[:nivel] %>-bg"><%= nomes_nivel[d[:nivel]] %></span>
           </li>
         <% end %>
       </ul>
-      <button class="botao leve" type="button" data-ouvir>🔊 Ouvir</button>
+      <button class="botao leve" type="button" data-ouvir><%= icon(:volume) %> Ouvir</button>
     </div>
   </details>
 
   <%# 6. Ajuda entre vizinhos %>
   <details class="card">
     <summary>
-      <span class="icone" aria-hidden="true">🤝</span>
+      <span class="icone" aria-hidden="true"><%= icon(:people) %></span>
       <span>
         <span class="titulo">Pedir ou oferecer ajuda</span>
         <span class="resumo"><%= @pedidos_perto %> pedidos perto de você</span>
@@ -236,8 +238,8 @@
       <span class="seta" aria-hidden="true">›</span>
     </summary>
     <div class="conteudo">
-      <a class="botao alerta" href="#">🆘 Preciso de ajuda</a>
-      <a class="botao principal" href="#">🙋 Quero ajudar</a>
+      <a class="botao alerta" href="#"><%= icon(:sos) %> Preciso de ajuda</a>
+      <a class="botao principal" href="#"><%= icon(:people) %> Quero ajudar</a>
       <p>Sua localização aparece só de forma aproximada. Em risco de vida, ligue 193.</p>
     </div>
   </details>
@@ -245,7 +247,7 @@
   <%# 7. Mural do bairro %>
   <details class="card">
     <summary>
-      <span class="icone" aria-hidden="true">📢</span>
+      <span class="icone" aria-hidden="true"><%= icon(:megaphone) %></span>
       <span>
         <span class="titulo">Mural do bairro</span>
         <span class="resumo"><%= @mural.size %> avisos de vizinhos</span>
@@ -256,24 +258,24 @@
       <ul class="lista">
         <% @mural.each do |aviso| %>
           <li>
-            <span class="icone" aria-hidden="true"><%= aviso[:icone] %></span>
+            <span class="icone" aria-hidden="true"><%= icon(aviso[:icone]) %></span>
             <span>
               <%= aviso[:texto] %>
               <span class="detalhe"><%= aviso[:quando] %>
-                <% if aviso[:confirmado] %> · <span class="confirmado">✔ Confirmado por vizinhos</span><% end %>
+                <% if aviso[:confirmado] %> · <span class="confirmado"><%= icon(:check) %> Confirmado por vizinhos</span><% end %>
               </span>
             </span>
           </li>
         <% end %>
       </ul>
-      <a class="botao principal" href="#">📷 Avisar o bairro</a>
+      <a class="botao principal" href="#"><%= icon(:camera) %> Avisar o bairro</a>
     </div>
   </details>
 
   <%# 8. Serviços perto %>
   <details class="card">
     <summary>
-      <span class="icone" aria-hidden="true">🏠</span>
+      <span class="icone" aria-hidden="true"><%= icon(:shelter) %></span>
       <span>
         <span class="titulo">Abrigos e serviços perto</span>
         <span class="resumo">Mais perto: <%= @servicos.first[:distancia] %></span>
@@ -284,12 +286,12 @@
       <ul class="lista">
         <% @servicos.each do |s| %>
           <li>
-            <span class="icone" aria-hidden="true"><%= s[:icone] %></span>
+            <span class="icone" aria-hidden="true"><%= icon(s[:icone]) %></span>
             <span><%= s[:nome] %><span class="detalhe"><%= s[:distancia] %> daqui</span></span>
           </li>
         <% end %>
       </ul>
-      <a class="botao principal" href="#">🗺️ Como chegar</a>
+      <a class="botao principal" href="#"><%= icon(:map) %> Como chegar</a>
     </div>
   </details>
 
@@ -302,7 +304,7 @@
     botao.addEventListener("click", function () {
       if (!("speechSynthesis" in window)) return;
       var bloco = botao.closest("[data-ler]");
-      var texto = bloco.innerText.replace("🔊 Ouvir", "");
+      var texto = bloco.innerText.replace("Ouvir", "");
       window.speechSynthesis.cancel();
       var fala = new SpeechSynthesisUtterance(texto);
       fala.lang = "pt-BR";
