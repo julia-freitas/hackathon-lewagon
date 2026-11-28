@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_28_190001) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_28_200100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -185,6 +185,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_190001) do
     t.boolean "vulnerable_people", default: false
     t.boolean "place_to_go", default: false
     t.boolean "admin", default: false, null: false
+    t.string "address_neighborhood"
     t.index "lower((username)::text)", name: "index_users_on_lower_username", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["neighborhood_id"], name: "index_users_on_neighborhood_id"

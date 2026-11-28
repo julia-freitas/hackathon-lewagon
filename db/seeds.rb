@@ -19,7 +19,8 @@ bairros = [
   { name: "Maré", latitude: -22.8590, longitude: -43.2430 },
   { name: "Complexo do Alemão", latitude: -22.8610, longitude: -43.2700 },
   { name: "Jacarezinho", latitude: -22.8870, longitude: -43.2580 },
-  { name: "Cidade de Deus", latitude: -22.9490, longitude: -43.3630 }
+  { name: "Cidade de Deus", latitude: -22.9490, longitude: -43.3630 },
+  { name: "Taquara", latitude: -22.92189, longitude: -43.38465 }
 ].map { |attrs| Neighborhood.create!(attrs) }
 
 puts "Criando previsões de 7 dias..."

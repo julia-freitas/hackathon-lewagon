@@ -7,6 +7,7 @@ pt-BR:
         username: "Nome de usuário"
         email: "E-mail"
         cep: "CEP"
+        address_neighborhood: "Bairro"
         password: "Senha"
         password_confirmation: "Confirmação da senha"
         current_password: "Senha atual"
