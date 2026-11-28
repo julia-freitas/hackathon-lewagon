@@ -4,6 +4,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
   test "shows the account details and saves profile changes without changing the password" do
     user = users(:beatriz)
     sign_in user
+    taquara = Neighborhood.create!(name: "Taquara", latitude: -22.92189, longitude: -43.38465)
 
     get profile_path
     assert_select "dd", text: user.email
@@ -13,15 +14,22 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     get edit_user_registration_path
     assert_response :success
     assert_select "input[name='user[cep]']"
+    assert_select "select[name='user[neighborhood_id]'] option", text: "Taquara"
 
     put user_registration_path, params: {
-      user: { username: "bia", email: "bia@example.com", cep: "22710-000", current_password: "password123" }
+      user: { username: "bia", email: "bia@example.com", cep: "22710-000",
+              neighborhood_id: taquara.id, current_password: "password123" }
     }
 
     assert_redirected_to profile_path
     user.reload
     assert_equal [ "bia", "bia@example.com", "22710-000" ], [ user.username, user.email, user.cep ]
     assert user.valid_password?("password123")
+    assert_equal taquara, user.neighborhood
+
+    get root_path
+    assert_select ".tm-local", text: "Taquara, Rio de Janeiro"
+    assert_select "[role=status]", text: /Ainda não há previsão disponível para Taquara/
   end
 
   test "requires the current password before changing the password" do
@@ -45,6 +53,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
           username: "novo_vizinho",
           email: "novo_vizinho@example.com",
           cep: "22710-000",
+          neighborhood_id: neighborhoods(:rocinha).id,
           password: "senha-segura-123",
           password_confirmation: "senha-segura-123"
         }
@@ -55,6 +64,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     user = User.find_by!(email: "novo_vizinho@example.com")
     assert_equal "novo_vizinho", user.username
     assert_equal "22710-000", user.cep
+    assert_equal neighborhoods(:rocinha), user.neighborhood
   end
 
   test "shows a duplicate email error in Portuguese and preserves the form" do

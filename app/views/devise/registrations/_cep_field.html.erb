@@ -4,4 +4,7 @@
                             placeholder: "00000-000", data: { cep_target: "input", action: "input->cep#clear" } } %>
   <button type="button" class="tm-botao leve" data-cep-target="button" data-action="cep#lookup" disabled>Consultar CEP</button>
   <p class="form-text mb-0" role="status" data-cep-target="status"></p>
+  <%= f.association :neighborhood, collection: Neighborhood.order(:name), label: "Bairro da previsão", required: false,
+                    include_blank: "Selecione um bairro", wrapper_html: { class: "mt-3" },
+                    input_html: { data: { cep_target: "neighborhood" } } %>
 </div>

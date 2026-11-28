@@ -12,5 +12,6 @@ class User < ApplicationRecord
 
   validates :username, presence: true, uniqueness: { case_sensitive: false }
   validates :cep, format: { with: /\A[0-9]{5}-?[0-9]{3}\z/ }, allow_blank: true, if: :will_save_change_to_cep?
+  validates :neighborhood, presence: true, if: -> { neighborhood_id.present? }
   validates :risk_area, inclusion: { in: RISK_AREAS }, allow_blank: true
 end

@@ -8,7 +8,7 @@ class ApplicationController < ActionController::Base
   protected
 
   def configure_devise_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [ :username, :cep ])
-    devise_parameter_sanitizer.permit(:account_update, keys: [ :username, :cep ])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :username, :cep, :neighborhood_id ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :username, :cep, :neighborhood_id ])
   end
 end
