@@ -1,6 +1,43 @@
 require "test_helper"
 
 class RegistrationsControllerTest < ActionDispatch::IntegrationTest
+  test "shows the account details and saves profile changes without changing the password" do
+    user = users(:beatriz)
+    sign_in user
+
+    get profile_path
+    assert_select "dd", text: user.email
+    assert_select "a[href=?]", edit_user_registration_path, text: "Editar dados"
+    assert_select "a[href=?]", edit_user_registration_path(anchor: "alterar-senha"), text: "Alterar senha"
+
+    get edit_user_registration_path
+    assert_response :success
+    assert_select "input[name='user[cep]']"
+
+    put user_registration_path, params: {
+      user: { username: "bia", email: "bia@example.com", cep: "22710-000", current_password: "password123" }
+    }
+
+    assert_redirected_to profile_path
+    user.reload
+    assert_equal [ "bia", "bia@example.com", "22710-000" ], [ user.username, user.email, user.cep ]
+    assert user.valid_password?("password123")
+  end
+
+  test "requires the current password before changing the password" do
+    user = users(:beatriz)
+    sign_in user
+    changes = { password: "nova-senha-123", password_confirmation: "nova-senha-123" }
+
+    put user_registration_path, params: { user: changes.merge(current_password: "incorreta") }
+    assert_response :unprocessable_content
+    assert user.reload.valid_password?("password123")
+
+    put user_registration_path, params: { user: changes.merge(current_password: "password123") }
+    assert_redirected_to profile_path
+    assert user.reload.valid_password?("nova-senha-123")
+  end
+
   test "creates an account with the required username" do
     assert_difference "User.count", 1 do
       post user_registration_path, params: {

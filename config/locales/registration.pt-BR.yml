@@ -6,8 +6,16 @@ pt-BR:
       user:
         username: "Nome de usuário"
         email: "E-mail"
+        cep: "CEP"
         password: "Senha"
         password_confirmation: "Confirmação da senha"
+        current_password: "Senha atual"
+    errors:
+      models:
+        user:
+          attributes:
+            cep:
+              invalid: "deve ter 8 dígitos"
   simple_form:
     required:
       text: "obrigatório"

@@ -3,11 +3,12 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   before_action :authenticate_user!
-  before_action :configure_sign_up_parameters, if: :devise_controller?
+  before_action :configure_devise_parameters, if: :devise_controller?
 
   protected
 
-  def configure_sign_up_parameters
+  def configure_devise_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [ :username ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :username, :cep ])
   end
 end

@@ -1,13 +1,28 @@
-<%# Pessoa 3 %>
+<% content_for :title, "Perfil | Alerta Clima" %>
 <div class="tm">
   <header class="tm-topo">
     <div>
       <h1 class="tm-marca">Perfil</h1>
-      <p class="tm-local"><%= current_user.email %></p>
     </div>
   </header>
 
-  <p class="tm-aviso">Pessoa 3: em construção.</p>
+  <section class="tm-bloco" aria-labelledby="profile-details">
+    <h2 id="profile-details">Dados da conta</h2>
+    <dl class="mb-0 mt-3">
+      <dt class="tm-aviso fw-semibold">Nome de usuário</dt>
+      <dd class="mb-3 text-break"><%= current_user.username.presence || "Não informado" %></dd>
+      <dt class="tm-aviso fw-semibold">E-mail</dt>
+      <dd class="mb-3 text-break"><%= current_user.email %></dd>
+      <dt class="tm-aviso fw-semibold">CEP</dt>
+      <dd class="mb-0"><%= current_user.cep.presence || "Não informado" %></dd>
+    </dl>
+    <%= link_to "Editar dados", edit_user_registration_path, class: "tm-botao principal mt-3" %>
+  </section>
+
+  <section class="tm-bloco" aria-labelledby="profile-password">
+    <h2 id="profile-password">Senha</h2>
+    <%= link_to "Alterar senha", edit_user_registration_path(anchor: "alterar-senha"), class: "tm-botao leve" %>
+  </section>
 
   <%= button_to "Sair", destroy_user_session_path, method: :delete, class: "tm-botao leve" %>
 </div>
