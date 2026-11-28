@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   post "demo/storm", to: "demo#storm", as: :demo_storm
   namespace :admin do
     resources :alerts, only: :index
+    post "forecasts/refresh", to: "alerts#refresh", as: :refresh_forecasts
   end
 
   # ---------- Pessoa 2: Início, calendário, relatório e checklist ----------

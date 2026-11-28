@@ -1,5 +1,41 @@
-<%# Pessoa 1 %>
-<div class="container py-3">
-  <h1 class="h4">Histórico de alertas</h1>
-  <p class="text-muted">Pessoa 1: em construção.</p>
+<%# Pessoa 1 - histórico de alertas e modo demo (cenários 1.4, 1.5 e 1.6) %>
+<% content_for :title, "Alertas | Alerta Clima" %>
+<div class="tm">
+  <%= link_to "‹ Perfil", profile_path, class: "tm-voltar" %>
+  <h1 class="tm-titulo-pagina">Alertas e modo demo</h1>
+
+  <section class="tm-bloco">
+    <h2>Modo demo</h2>
+    <p>Grava uma tempestade para amanhã no seu bairro e envia o alerta, como aconteceria de verdade.</p>
+    <%= button_to "Simular tempestade", demo_storm_path, class: "tm-botao alerta",
+          form: { data: { turbo_confirm: "Simular uma tempestade para amanhã?" } } %>
+  </section>
+
+  <section class="tm-bloco">
+    <h2>Previsão</h2>
+    <p class="tm-aviso">Última busca: <%= @last_fetch ? l(@last_fetch, format: "%d/%m às %H:%M") : "nunca" %>. Fonte: Open-Meteo.</p>
+    <%= button_to "Atualizar previsão agora", admin_refresh_forecasts_path, class: "tm-botao leve" %>
+  </section>
+
+  <section class="tm-bloco">
+    <h2>Alertas por bairro</h2>
+    <% if @counts.empty? %>
+      <p>Nenhum alerta ainda.</p>
+    <% else %>
+      <ul class="tm-dados">
+        <% @counts.each do |(bairro, kind), total| %>
+          <li><span><%= bairro %> · <%= kind %></span><span><%= total %></span></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <section class="tm-bloco">
+    <h2>Últimos alertas</h2>
+    <ul class="tm-dados">
+      <% @recent.each do |alert| %>
+        <li><span><%= alert.neighborhood.name %> · <%= alert.kind %> · <%= l(alert.starts_on, format: "%d/%m") %></span><span><%= level_word(alert.level) %></span></li>
+      <% end %>
+    </ul>
+  </section>
 </div>
