@@ -1,5 +1,54 @@
-<%# Pessoa 2 %>
-<div class="container py-3">
-  <h1 class="h4">Relatório do dia</h1>
-  <p class="text-muted">Pessoa 2: em construção.</p>
+<%# Pessoa 2 - relatório do dia no visual em cards (cenários 2.2, 2.3) %>
+<% guidance = guidance_for(@forecast) %>
+<% content_for :title, "#{day_label(@forecast.date)} | Tempo +" %>
+<div class="tm" data-controller="speak">
+  <%= link_to "‹ Próximos 7 dias", calendar_path, class: "tm-voltar" %>
+
+  <section class="tm-hoje <%= @forecast.level %>" aria-label="Previsão do dia">
+    <div class="linha">
+      <div class="icone" aria-hidden="true"><%= forecast_icon(@forecast) %></div>
+      <div>
+        <span class="selo"><%= level_word(@forecast.level) %></span>
+        <h2><%= day_label(@forecast.date) %>: <%= forecast_phrase(@forecast).downcase %></h2>
+      </div>
+    </div>
+  </section>
+
+  <div data-speak-target="text">
+    <div class="tm-metricas scope2-metrics">
+      <div><strong><%= @forecast.rain_probability.to_i %>%</strong>chance de chuva</div>
+      <div><strong><%= @forecast.rain_mm.to_f.round(1) %> mm</strong>de chuva</div>
+      <div><strong><%= @forecast.temp_min.to_i %>° a <%= @forecast.temp_max.to_i %>°</strong>temperatura</div>
+      <div><strong><%= @forecast.wind_kmh.to_i %> km/h</strong>vento</div>
+    </div>
+
+    <section class="tm-bloco scope2-guidance">
+      <h2><span aria-hidden="true"><%= guidance[:icon] %></span><%= guidance[:title] %></h2>
+      <ol class="tm-passos">
+        <% guidance[:items].each_with_index do |item, i| %>
+          <li><span class="num"><%= i + 1 %></span><span><%= item %></span></li>
+        <% end %>
+      </ol>
+    </section>
+
+    <% if extreme_heat?(@forecast) %>
+      <section class="tm-bloco calor scope2-heat" aria-labelledby="heat-title">
+        <h2 id="heat-title"><span aria-hidden="true">🥵</span>Dicas para o calor extremo</h2>
+        <ol class="tm-passos">
+          <% heat_guidance.each_with_index do |item, i| %>
+            <li><span class="num"><%= i + 1 %></span><span><%= item %></span></li>
+          <% end %>
+        </ol>
+      </section>
+    <% end %>
+  </div>
+
+  <button class="tm-botao leve" type="button" data-action="speak#say">🔊 Ouvir</button>
+  <%= link_to "🎒 Meu checklist de emergência", checklist_path, class: "tm-botao principal" %>
+
+  <nav class="tm-ligar" aria-label="Ligar para emergência" style="margin-top: 14px;">
+    <% [["199", "Defesa Civil", "🛟"], ["193", "Bombeiros", "🚒"], ["192", "SAMU", "🚑"]].each do |numero, nome, icone| %>
+      <a href="tel:<%= numero %>" aria-label="Ligar para <%= nome %>, <%= numero %>"><span aria-hidden="true"><%= icone %></span><%= numero %><small><%= nome %></small></a>
+    <% end %>
+  </nav>
 </div>

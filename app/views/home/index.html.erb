@@ -35,9 +35,9 @@
     <% end %>
   </nav>
 
-  <%# 3. Alerta %>
+  <%# 3. Alerta de hoje ou amanhã (também é o plano B das notificações, cenário 6.2) %>
   <% if @alert %>
-    <details class="tm-card" data-controller="speak">
+    <details class="tm-card tm-alerta" data-controller="speak">
       <summary>
         <span class="tm-faixa <%= @alert.level %>-bg" aria-hidden="true"></span>
         <span class="icone" aria-hidden="true">⚠️</span>
@@ -57,6 +57,11 @@
         <button class="tm-botao leve" type="button" data-action="speak#say">🔊 Ouvir</button>
       </div>
     </details>
+  <% else %>
+    <section class="tm-sem-alerta tm-alerta" role="status">
+      <span class="icone" aria-hidden="true">✅</span>
+      <span><strong>Nenhum alerta para hoje ou amanhã.</strong><br>Continue acompanhando por aqui.</span>
+    </section>
   <% end %>
 
   <%# 4. O que fazer agora: começa aberto %>
