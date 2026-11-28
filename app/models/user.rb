@@ -7,6 +7,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   belongs_to :neighborhood, optional: true
+  has_many :push_subscriptions, dependent: :destroy # Pessoa 6 (cenário 6.1)
 
   validates :username, presence: true, uniqueness: { case_sensitive: false }
   validates :risk_area, inclusion: { in: RISK_AREAS }, allow_blank: true

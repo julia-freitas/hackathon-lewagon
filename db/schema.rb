@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_28_163756) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_28_172140) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -89,6 +89,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_163756) do
     t.index ["user_id"], name: "index_posts_on_user_id"
   end
 
+  create_table "push_subscriptions", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "endpoint", null: false
+    t.string "p256dh", null: false
+    t.string "auth", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["endpoint"], name: "index_push_subscriptions_on_endpoint", unique: true
+    t.index ["user_id"], name: "index_push_subscriptions_on_user_id"
+  end
+
   create_table "reports", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.bigint "post_id", null: false
@@ -97,6 +108,16 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_163756) do
     t.index ["post_id"], name: "index_reports_on_post_id"
     t.index ["user_id", "post_id"], name: "index_reports_on_user_id_and_post_id", unique: true
     t.index ["user_id"], name: "index_reports_on_user_id"
+  end
+
+  create_table "shelters", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "address", null: false
+    t.decimal "latitude", precision: 10, scale: 6, null: false
+    t.decimal "longitude", precision: 10, scale: 6, null: false
+    t.string "phone"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|
@@ -128,6 +149,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_163756) do
   add_foreign_key "forecasts", "neighborhoods"
   add_foreign_key "posts", "neighborhoods"
   add_foreign_key "posts", "users"
+  add_foreign_key "push_subscriptions", "users"
   add_foreign_key "reports", "posts"
   add_foreign_key "reports", "users"
   add_foreign_key "users", "neighborhoods"

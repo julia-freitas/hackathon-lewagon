@@ -8,6 +8,8 @@ Alert.destroy_all
 Forecast.destroy_all
 User.destroy_all
 Neighborhood.destroy_all
+Shelter.destroy_all
+PushSubscription.destroy_all
 
 puts "Criando bairros..."
 # Coordenadas aproximadas do centro de cada bairro: conferir no Google Maps.
@@ -61,4 +63,20 @@ Post.create!(user: maria, neighborhood: rocinha, street: "Estrada da Gávea",
 Post.create!(user: joao, neighborhood: rocinha, street: "Rua 1",
              content: "Árvore caída bloqueando metade da rua. Já avisamos a Defesa Civil.")
 
-puts "Pronto: #{Neighborhood.count} bairros, #{Forecast.count} previsões, #{Alert.count} alertas, #{User.count} usuários, #{Post.count} posts."
+puts "Criando abrigos (Pessoa 6)..."
+# Pontos de referência perto da Rocinha para a demo. Coordenadas aproximadas
+# (não geocodificadas de verdade) a partir do endereço público de cada local.
+# A lista oficial de pontos de apoio muda a cada chuva e é divulgada pela
+# Defesa Civil (199) e pela prefeitura.rio — confirmar antes de um uso real.
+[
+  { name: "CMS Albert Sabin", address: "Estrada da Gávea, 250, Rocinha, Rio de Janeiro",
+    latitude: -22.9890, longitude: -43.2490, phone: "2141-2440" },
+  { name: "CF Rinaldo de Lamare", address: "Av. Niemeyer, 776, Rocinha, Rio de Janeiro",
+    latitude: -22.9950, longitude: -43.2550, phone: "2121-8800" },
+  { name: "CIEP 303 Ayrton Senna da Silva", address: "São Conrado, Rio de Janeiro",
+    latitude: -22.9940, longitude: -43.2610, phone: "199" },
+  { name: "Quadra Polidesportiva da Rocinha", address: "Rua 1, Rocinha, Rio de Janeiro",
+    latitude: rocinha.latitude, longitude: rocinha.longitude, phone: "199" }
+].each { |attrs| Shelter.create!(attrs) }
+
+puts "Pronto: #{Neighborhood.count} bairros, #{Forecast.count} previsões, #{Alert.count} alertas, #{User.count} usuários, #{Post.count} posts, #{Shelter.count} abrigos."
