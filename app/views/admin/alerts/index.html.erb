@@ -1,5 +1,83 @@
-<%# Pessoa 1 %>
+<%# Pessoa 1 - painel do clima (/admin/alerts) %>
 <div class="container py-3">
-  <h1 class="h4">Histórico de alertas</h1>
-  <p class="text-muted">Pessoa 1: em construção.</p>
+  <h1 class="h4">Painel do clima</h1>
+
+  <section class="card mb-3">
+    <div class="card-body">
+      <p class="mb-1">
+        <strong>Previsão atualizada às</strong>
+        <%= @last_fetch ? l(@last_fetch, format: "%H:%M (%d/%m)") : "nunca" %>
+      </p>
+      <% if @last_run %>
+        <p class="mb-2 small">
+          Última atualização:
+          <span class="badge <%= @last_run.success ? 'text-bg-success' : 'text-bg-danger' %>">
+            <%= @last_run.success ? "deu certo" : "falhou" %>
+          </span>
+          <%= l(@last_run.created_at, format: "%H:%M") %> · <%= @last_run.message %>
+        </p>
+      <% end %>
+      <% if @demo_active %>
+        <p class="mb-2"><span class="badge text-bg-warning">Modo demo ativo</span></p>
+      <% end %>
+      <div class="d-flex flex-wrap gap-2">
+        <%= button_to "Atualizar agora", demo_storm_path(acao: "atualizar"), class: "btn btn-primary btn-sm" %>
+        <%= button_to "Modo demo", demo_storm_path(acao: "ativar"), class: "btn btn-danger btn-sm",
+              form: { data: { turbo_confirm: "Criar um temporal de demonstração amanhã na Rocinha?" } } %>
+        <%= button_to "Resetar demo", demo_storm_path(acao: "resetar"), class: "btn btn-outline-secondary btn-sm" %>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="h5">Previsão dos próximos 7 dias</h2>
+  <% @neighborhoods.each do |bairro| %>
+    <% previsoes = bairro.forecasts.select { |f| f.date >= Date.current }.sort_by(&:date).first(7) %>
+    <h3 class="h6 mt-3"><%= bairro.name %></h3>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-2">
+        <thead><tr><th>Dia</th><th>Chuva</th><th>Prob.</th><th>Temp.</th><th>Vento</th><th>Nível</th></tr></thead>
+        <tbody>
+          <% previsoes.each do |f| %>
+            <tr>
+              <td><%= l(f.date, format: "%a %d/%m") %></td>
+              <td><%= number_with_precision(f.rain_mm, precision: 1) %> mm</td>
+              <td><%= f.rain_probability %>%</td>
+              <td><%= f.temp_min&.round %>–<%= f.temp_max&.round %> °C</td>
+              <td><%= f.wind_kmh&.round %> km/h</td>
+              <td><span class="nivel <%= f.level %>-bg px-2 rounded"><%= f.level %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <h2 class="h5 mt-4">Alertas</h2>
+  <% if @alerts.empty? %>
+    <p class="text-muted">Nenhum alerta para os próximos dias.</p>
+  <% else %>
+    <table class="table table-sm">
+      <thead><tr><th>Bairro</th><th>Dia</th><th>Tipo</th><th>Nível</th><th></th></tr></thead>
+      <tbody>
+        <% @alerts.each do |a| %>
+          <tr>
+            <td><%= a.neighborhood.name %></td>
+            <td><%= l(a.starts_on, format: "%a %d/%m") %></td>
+            <td><%= a.kind %></td>
+            <td><span class="<%= a.level %>-bg px-2 rounded"><%= a.level %></span></td>
+            <td><% if @demo_alert_ids.include?(a.id) %><span class="badge text-bg-warning">demo</span><% end %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+
+  <h2 class="h5 mt-4">Últimas atualizações</h2>
+  <ul class="small">
+    <% @runs.each do |r| %>
+      <li><%= l(r.created_at, format: "%d/%m %H:%M") %> · <%= r.success ? "ok" : "falhou" %> · <%= r.message %></li>
+    <% end %>
+  </ul>
+
+  <p class="small text-muted">Dados meteorológicos: Open-Meteo.com</p>
 </div>
