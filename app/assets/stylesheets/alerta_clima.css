@@ -121,6 +121,7 @@ details.tm-card > summary::-webkit-details-marker { display: none; }
   width: 100%; min-height: 52px; font-size: 18px; padding: 10px 14px;
   border-radius: 12px; border: 2px solid var(--tm-borda); background: var(--tm-card); color: var(--tm-texto);
 }
+.tm-form-card .form-select { appearance: auto; }
 .tm-form-card .form-control:focus,
 .tm-form-card .form-select:focus { outline: 3px solid var(--tm-azul); outline-offset: 1px; border-color: var(--tm-azul); }
 .tm-form-card .form-control.is-invalid { border-color: var(--tm-vermelho); }
@@ -143,8 +144,35 @@ details.tm-card > summary::-webkit-details-marker { display: none; }
 
 /* Faixa de aviso (notice/alert) do layout, fora do .tm por ficar antes do <main> */
 body > .alert {
-  max-width: 420px; margin: 12px auto !important; border-radius: 16px; border: 2px solid;
+  max-width: 520px; margin: 12px auto !important; border-radius: 16px; border: 2px solid;
   font-size: 17px; padding: 14px 18px;
 }
 body > .alert-danger { background: #fdecea; border-color: #c62828; color: #7a1f1f; }
 body > .alert-info { background: #e8f3ff; border-color: #0b57d0; color: #0b3d91; }
+
+/* Formulários .tm fora da tela de login (Mural etc.) também usam #error_explanation-like */
+.tm-form-card .alert {
+  border-radius: 14px; border: 2px solid var(--tm-vermelho); background: #fdecea;
+  color: #7a1f1f; padding: 12px 14px; font-size: 15px; margin-bottom: 14px;
+}
+
+/* Mural (Pessoa 4) */
+.tm-cabecalho-acao { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.tm-cabecalho-acao .tm-titulo-pagina { margin: 4px 0; }
+.tm-select-bairro { margin: 4px 0 16px; }
+.tm-select-bairro label { display: block; font-weight: 700; font-size: 15px; color: var(--tm-texto-2); margin-bottom: 6px; }
+.tm-select-bairro select {
+  width: 100%; min-height: 48px; font-size: 17px; padding: 8px 12px;
+  border-radius: 12px; border: 2px solid var(--tm-borda); background: var(--tm-card); color: var(--tm-texto);
+}
+.tm-post { padding: 16px; }
+.tm-post-foto { width: 100%; max-height: 320px; object-fit: cover; border-radius: 14px; margin-bottom: 12px; display: block; }
+.tm-post-texto { margin: 0 0 8px; }
+.tm-post-meta { font-size: 14px; color: var(--tm-texto-2); margin: 0 0 4px; }
+.tm-post-acoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.tm-post-acoes .tm-botao { width: auto; min-height: 44px; padding: 8px 16px; font-size: 16px; margin-top: 0; }
+.tm-post-denunciar {
+  background: none; border: 0; padding: 0; color: var(--tm-vermelho); font-weight: 700;
+  font-size: 15px; text-decoration: underline; cursor: pointer;
+}
+.tm-post-denunciado { font-size: 15px; color: var(--tm-texto-2); }
