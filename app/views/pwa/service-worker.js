@@ -1,6 +1,12 @@
 // Pessoa 6: eventos "push" e "notificationclick" (cenário 6.1)
 self.addEventListener("push", (event) => {
-  const data = event.data ? event.data.json() : {}
+  let data = {}
+  try {
+    data = event.data ? event.data.json() : {}
+  } catch (e) {
+    data = { body: event.data ? event.data.text() : "" }
+  }
+
   const title = data.title || "Alerta Clima"
   const options = {
     body: data.body || "",
