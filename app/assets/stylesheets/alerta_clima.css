@@ -109,3 +109,42 @@ details.tm-card > summary::-webkit-details-marker { display: none; }
 .tm-check:has(input:checked) { border-color: var(--tm-verde); background: #effbf5; }
 .tm-check .scope2-manual-save { display: none; }
 .tm-aviso { font-size: 15px; color: var(--tm-texto-2); }
+
+/* Telas de login/cadastro (Pessoa 3) */
+.tm-auth { max-width: 420px; }
+.tm-topo-centro { justify-content: center; text-align: center; }
+.tm-topo-centro .tm-local { margin-top: 4px; }
+.tm-form-card .mb-3 { margin-bottom: 16px; }
+.tm-form-card .form-label { display: block; font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+.tm-form-card .form-control,
+.tm-form-card .form-select {
+  width: 100%; min-height: 52px; font-size: 18px; padding: 10px 14px;
+  border-radius: 12px; border: 2px solid var(--tm-borda); background: var(--tm-card); color: var(--tm-texto);
+}
+.tm-form-card .form-control:focus,
+.tm-form-card .form-select:focus { outline: 3px solid var(--tm-azul); outline-offset: 1px; border-color: var(--tm-azul); }
+.tm-form-card .form-control.is-invalid { border-color: var(--tm-vermelho); }
+.tm-form-card .invalid-feedback { color: var(--tm-vermelho); font-size: 15px; margin-top: 6px; }
+.tm-form-card .form-text { color: var(--tm-texto-2); font-size: 15px; margin-top: 6px; }
+.tm-form-card .form-check { display: flex; align-items: center; gap: 10px; }
+.tm-form-card .form-check-input { width: 26px; height: 26px; flex: 0 0 26px; accent-color: var(--tm-azul); }
+.tm-form-card .form-check-label { font-size: 17px; }
+.tm-form-card .form-actions { margin-top: 6px; }
+#error_explanation {
+  background: #fdecea; border: 2px solid var(--tm-vermelho); color: #7a1f1f;
+  border-radius: 16px; padding: 14px 16px; margin-bottom: 16px; font-size: 16px;
+}
+#error_explanation h2 { font-size: 17px; margin: 0 0 6px; font-weight: 800; }
+#error_explanation ul { margin: 0; padding-left: 20px; }
+.tm-auth-links { text-align: center; }
+.tm-auth-links p { margin: 8px 0; }
+.tm-auth-links a { color: var(--tm-azul); font-weight: 700; text-decoration: none; }
+.tm-auth-links a:hover { text-decoration: underline; }
+
+/* Faixa de aviso (notice/alert) do layout, fora do .tm por ficar antes do <main> */
+body > .alert {
+  max-width: 420px; margin: 12px auto !important; border-radius: 16px; border: 2px solid;
+  font-size: 17px; padding: 14px 18px;
+}
+body > .alert-danger { background: #fdecea; border-color: #c62828; color: #7a1f1f; }
+body > .alert-info { background: #e8f3ff; border-color: #0b57d0; color: #0b3d91; }
