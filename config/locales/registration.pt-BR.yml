@@ -1,0 +1,16 @@
+pt-BR:
+  activerecord:
+    models:
+      user: "usuário"
+    attributes:
+      user:
+        username: "Nome de usuário"
+        email: "E-mail"
+        password: "Senha"
+        password_confirmation: "Confirmação da senha"
+  simple_form:
+    required:
+      text: "obrigatório"
+      mark: "*"
+    error_notification:
+      default_message: "Confira os campos abaixo para continuar."
