@@ -139,3 +139,21 @@ details.tm-card > summary::-webkit-details-marker { display: none; }
 .tm-dados li:last-child { border-bottom: 0; }
 .tm-dados span:first-child { color: var(--tm-texto-2); }
 .tm-dados span:last-child { font-weight: 700; text-align: right; }
+
+/* Formulários (cadastro, entrar, Minha conta) */
+.tm-form { display: grid; gap: 4px; }
+.tm-campo input[type=text], .tm-campo input[type=email], .tm-campo input[type=tel], .tm-campo input[type=password], .tm-campo select { width: 100%; font-size: 17px; min-height: 48px; border-radius: 10px; border: 1.5px solid var(--tm-borda-forte, #b8c0cc); padding: 8px 12px; background: var(--tm-card); color: var(--tm-texto); }
+.tm-campo input:focus, .tm-campo select:focus { outline: 3px solid #9cc0ff; border-color: var(--tm-azul); }
+.tm-linha-campo { display: flex; gap: 8px; flex-wrap: wrap; }
+.tm-linha-campo input { flex: 1 1 160px; }
+.tm-grupo { border: 1.5px solid var(--tm-borda); border-radius: 12px; padding: 12px 14px; margin: 8px 0; background: var(--tm-card); }
+.tm-grupo legend { font-weight: 700; font-size: 16px; padding: 0 6px; width: auto; float: none; margin: 0; }
+.tm-opcoes { display: grid; gap: 6px; }
+.tm-opcao { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; cursor: pointer; }
+.tm-opcao input { width: 22px; height: 22px; accent-color: var(--tm-azul); flex: 0 0 22px; }
+.tm-mensagem { display: block; font-size: 14px; color: var(--tm-vermelho); min-height: 1.2em; margin-top: 4px; }
+.tm-mensagem.ok { color: var(--tm-verde); }
+.tm-erro { border: 1.5px solid var(--tm-vermelho); background: #fdf1f1; color: #8f1d15; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
+.tm-erro ul { margin: 6px 0 0; padding-left: 18px; }
+.tm-perigo { border-color: #f0c4c4; margin-top: 20px; }
+.tm-marca { margin-bottom: 8px; }

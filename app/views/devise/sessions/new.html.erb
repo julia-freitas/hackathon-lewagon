@@ -1,20 +1,23 @@
-<h2>Log in</h2>
+<%# Pessoa 3 - entrar %>
+<% content_for :title, "Entrar | Alerta Clima" %>
+<div class="tm">
+  <p class="tm-marca">Alerta <span>Clima</span></p>
+  <h1 class="tm-titulo-pagina">Entrar</h1>
+  <p class="tm-aviso">Avisos de chuva, vento e calor para o seu bairro, com o que fazer.</p>
 
-<%= simple_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="form-inputs">
-    <%= f.input :email,
-                required: false,
-                autofocus: true,
-                input_html: { autocomplete: "email" } %>
-    <%= f.input :password,
-                required: false,
-                input_html: { autocomplete: "current-password" } %>
-    <%= f.input :remember_me, as: :boolean if devise_mapping.rememberable? %>
-  </div>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "tm-form" }) do |f| %>
+    <div class="tm-campo">
+      <%= f.label :email, "E-mail" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true %>
+    </div>
+    <div class="tm-campo">
+      <%= f.label :password, "Senha" %>
+      <%= f.password_field :password, autocomplete: "current-password", required: true %>
+    </div>
+    <label class="tm-opcao"><%= f.check_box :remember_me %> Continuar conectado neste celular</label>
+    <%= f.submit "Entrar", class: "tm-botao principal" %>
+  <% end %>
 
-  <div class="form-actions">
-    <%= f.button :submit, "Log in" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+  <%= link_to "Criar conta", new_user_registration_path, class: "tm-botao leve" %>
+  <p class="tm-rodape"><%= link_to "Esqueci a senha", new_user_password_path %></p>
+</div>
