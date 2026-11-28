@@ -10,7 +10,7 @@ class MockupController < ApplicationController
 
     @hoje = {
       nivel: "laranja",
-      icone: "⛈️",
+      icone: :storm,
       frase: "Chuva forte à tarde",
       chance: 90,
       chuva_mm: 45,
@@ -28,36 +28,36 @@ class MockupController < ApplicationController
     }
 
     @o_que_fazer = [
-      { icone: "🔦", texto: "Separe lanterna, pilhas e vela." },
-      { icone: "📄", texto: "Guarde documentos e remédios em saco plástico, em lugar alto." },
-      { icone: "🏃", texto: "Se a parede rachar ou a água subir, saia de casa." }
+      { icone: :flashlight, texto: "Separe lanterna, pilhas e vela." },
+      { icone: :document, texto: "Guarde documentos e remédios em saco plástico, em lugar alto." },
+      { icone: :exit, texto: "Se a parede rachar ou a água subir, saia de casa." }
     ]
 
     @semana = [
-      { dia: "Hoje", icone: "⛈️", nivel: "laranja", frase: "Chuva forte", max: 27 },
-      { dia: "Dom", icone: "🌧️", nivel: "vermelho", frase: "Temporal", max: 24 },
-      { dia: "Seg", icone: "🌦️", nivel: "amarelo", frase: "Chuva fraca", max: 28 },
-      { dia: "Ter", icone: "⛅", nivel: "verde", frase: "Nublado", max: 30 },
-      { dia: "Qua", icone: "☀️", nivel: "verde", frase: "Sol", max: 33 },
-      { dia: "Qui", icone: "🥵", nivel: "laranja", frase: "Calor forte", max: 38 },
-      { dia: "Sex", icone: "☀️", nivel: "amarelo", frase: "Muito quente", max: 36 }
+      { dia: "Hoje", icone: :storm, nivel: "laranja", frase: "Chuva forte", max: 27 },
+      { dia: "Dom", icone: :rain, nivel: "vermelho", frase: "Temporal", max: 24 },
+      { dia: "Seg", icone: :rain, nivel: "amarelo", frase: "Chuva fraca", max: 28 },
+      { dia: "Ter", icone: :cloud, nivel: "verde", frase: "Nublado", max: 30 },
+      { dia: "Qua", icone: :sun, nivel: "verde", frase: "Sol", max: 33 },
+      { dia: "Qui", icone: :heat, nivel: "laranja", frase: "Calor forte", max: 38 },
+      { dia: "Sex", icone: :sun, nivel: "amarelo", frase: "Muito quente", max: 36 }
     ]
 
     @telefones = [
-      { numero: "199", nome: "Defesa Civil", icone: "🛟" },
-      { numero: "193", nome: "Bombeiros", icone: "🚒" },
-      { numero: "192", nome: "SAMU", icone: "🚑" }
+      { numero: "199", nome: "Defesa Civil", icone: :sos },
+      { numero: "193", nome: "Bombeiros", icone: :car },
+      { numero: "192", nome: "SAMU", icone: :health }
     ]
 
     @mural = [
-      { icone: "🌊", texto: "Rua alagada perto da creche", quando: "há 20 min", confirmado: true },
-      { icone: "🌳", texto: "Árvore caída na Estrada da Gávea", quando: "há 1 hora", confirmado: false }
+      { icone: :water, texto: "Rua alagada perto da creche", quando: "há 20 min", confirmado: true },
+      { icone: :tree, texto: "Árvore caída na Estrada da Gávea", quando: "há 1 hora", confirmado: false }
     ]
 
     @servicos = [
-      { icone: "🏫", nome: "Abrigo: Escola Municipal", distancia: "350 m" },
-      { icone: "🏥", nome: "Posto de saúde", distancia: "600 m" },
-      { icone: "🚒", nome: "Bombeiros", distancia: "1,2 km" }
+      { icone: :shelter, nome: "Abrigo: Escola Municipal", distancia: "350 m" },
+      { icone: :health, nome: "Posto de saúde", distancia: "600 m" },
+      { icone: :car, nome: "Bombeiros", distancia: "1,2 km" }
     ]
 
     @pedidos_perto = 2

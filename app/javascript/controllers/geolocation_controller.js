@@ -14,11 +14,11 @@ export default class extends Controller {
   connect() {
     this.lock(true)
     if (!navigator.geolocation) {
-      return this.say("⚠️ Seu navegador não informa a localização. Não é possível enviar o pedido.")
+      return this.say("Seu navegador não informa a localização. Não é possível enviar o pedido.")
     }
     navigator.geolocation.getCurrentPosition(
       pos => this.found(pos.coords),
-      () => this.say("⚠️ Não conseguimos sua localização. Permita o acesso à localização no navegador e recarregue a página."),
+      () => this.say("Não conseguimos sua localização. Permita o acesso à localização no navegador e recarregue a página."),
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
     )
   }
@@ -27,11 +27,11 @@ export default class extends Controller {
     const b = this.boundsValue
     const inside = latitude >= b.south && latitude <= b.north && longitude >= b.west && longitude <= b.east
     if (!inside) {
-      return this.say("⚠️ Você está fora do Estado do Rio de Janeiro. A Rede de Ajuda atende apenas o RJ.")
+      return this.say("Você está fora do Estado do Rio de Janeiro. A Rede de Ajuda atende apenas o RJ.")
     }
     if (this.hasLatitudeTarget) this.latitudeTarget.value = latitude
     if (this.hasLongitudeTarget) this.longitudeTarget.value = longitude
-    this.say("📍 Será usada sua localização atual (área de ~300 m, sem endereço exato).")
+    this.say("Será usada sua localização atual (área de ~300 m, sem endereço exato).")
     this.lock(false)
   }
 

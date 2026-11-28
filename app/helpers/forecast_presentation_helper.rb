@@ -3,13 +3,13 @@ module ForecastPresentationHelper
   MONTH_NAMES = %w[janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro].freeze
 
   LEVELS = {
-    "verde" => { label: "Normal", icon: "✓", css: "level-green" },
-    "amarelo" => { label: "Atenção", icon: "!", css: "level-yellow" },
-    "laranja" => { label: "Alerta", icon: "!!", css: "level-orange" },
-    "vermelho" => { label: "Alerta máximo", icon: "!!!", css: "level-red" }
+    "verde" => { label: "Normal", icon: :check, css: "level-green" },
+    "amarelo" => { label: "Atenção", icon: :warning, css: "level-yellow" },
+    "laranja" => { label: "Alerta", icon: :warning, css: "level-orange" },
+    "vermelho" => { label: "Alerta máximo", icon: :warning, css: "level-red" }
   }.freeze
 
-  UNKNOWN_LEVEL = { label: "Nível não informado", icon: "?", css: "level-unknown" }.freeze
+  UNKNOWN_LEVEL = { label: "Nível não informado", icon: :question, css: "level-unknown" }.freeze
 
   def level_presentation(level)
     LEVELS.fetch(level.to_s, UNKNOWN_LEVEL)
@@ -20,7 +20,7 @@ module ForecastPresentationHelper
   end
 
   def level_icon(level)
-    level_presentation(level)[:icon]
+    icon(level_presentation(level)[:icon])
   end
 
   def level_css_class(level)
@@ -28,17 +28,17 @@ module ForecastPresentationHelper
   end
 
   def weather_presentation(forecast)
-    return { label: "Previsão indisponível", icon: "—" } unless forecast
-    return { label: "Chuva forte", icon: "⛈️" } if forecast.rain_mm.to_f >= 30
-    return { label: "Ventania", icon: "💨" } if forecast.wind_kmh.to_f >= 60
-    return { label: "Calor extremo", icon: "🌡️" } if forecast.temp_max.present? && forecast.temp_max > 35
-    return { label: "Chuva", icon: "🌧️" } if forecast.rain_mm.to_f.positive? || forecast.rain_probability.to_i >= 40
+    return { label: "Previsão indisponível", icon: :question } unless forecast
+    return { label: "Chuva forte", icon: :storm } if forecast.rain_mm.to_f >= 30
+    return { label: "Ventania", icon: :wind } if forecast.wind_kmh.to_f >= 60
+    return { label: "Calor extremo", icon: :heat } if forecast.temp_max.present? && forecast.temp_max > 35
+    return { label: "Chuva", icon: :rain } if forecast.rain_mm.to_f.positive? || forecast.rain_probability.to_i >= 40
 
-    { label: "Sol", icon: "☀️" }
+    { label: "Sol", icon: :sun }
   end
 
   def weather_icon(forecast)
-    weather_presentation(forecast)[:icon]
+    icon(weather_presentation(forecast)[:icon])
   end
 
   def weather_label(forecast)
