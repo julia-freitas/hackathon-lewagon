@@ -1,5 +1,76 @@
-<%# Pessoa 5 %>
-<div class="container py-3">
-  <h1 class="h4">Pedido de ajuda</h1>
-  <p class="text-muted">Pessoa 5: em construção.</p>
+<%# Pessoa 5 - detalhe do pedido e "posso ajudar" (cenários 5.2, 5.3) %>
+<% info = @help_request.kind_info %>
+<% content_for :title, "#{info[:label]} · Pedidos de ajuda" %>
+<div class="container py-3 help-page" style="max-width: 560px">
+  <%= link_to "← Pedidos de ajuda", help_requests_path, class: "text-decoration-none small" %>
+
+  <div class="d-flex align-items-center gap-3 mt-2 mb-3">
+    <span class="help-icon help-icon-lg" style="background: <%= info[:color] %>1a"><%= info[:icon] %></span>
+    <div>
+      <h1 class="h4 mb-0"><%= info[:label] %></h1>
+      <div class="text-muted small">
+        <%= @help_request.user.username %> · há <%= time_ago_in_words(@help_request.created_at) %>
+        <% unless @help_request.open? %> · <span class="badge text-bg-secondary">encerrado</span><% end %>
+      </div>
+    </div>
+  </div>
+
+  <p class="help-desc"><%= @help_request.description %></p>
+
+  <div class="help-map help-map-sm rounded-3 mb-3"
+       data-controller="map"
+       data-map-points-value="<%= [ @help_request.map_data(current_user) ].to_json %>"
+       data-map-focus-value="<%= @help_request.id %>"
+       data-map-center-value="<%= HelpRequest::RJ_CENTER.to_json %>"
+       data-map-bounds-value="<%= HelpRequest::RJ_BOUNDS.to_json %>"
+       aria-label="Região do pedido"></div>
+  <p class="small text-muted">⭕ Área aproximada de <%= HelpRequest::RADIUS_METERS %> m (sem endereço exato).</p>
+
+  <% if @help_request.owned_by?(current_user) %>
+    <div class="help-result help-result-region">
+      <h2 class="h6">Este é o seu pedido</h2>
+      <p class="mb-1">
+        <% if @help_request.help_offers_count.positive? %>
+          🙋 <%= pluralize(@help_request.help_offers_count, "pessoa se ofereceu", plural: "pessoas se ofereceram") %> para ajudar.
+        <% else %>
+          Ainda ninguém se ofereceu. Assim que alguém clicar em “Posso ajudar”, contaremos aqui.
+        <% end %>
+      </p>
+      <p class="small text-muted mb-0">
+        <%= @help_request.share_phone? ? "Seu telefone é mostrado a quem se oferecer." : "Seu telefone NÃO é mostrado: quem ajudar verá só a região." %>
+      </p>
+    </div>
+    <% if @help_request.open? %>
+      <%= button_to "✓ Já fui ajudado(a), encerrar pedido", resolve_help_request_path(@help_request),
+            method: :patch, class: "btn btn-success w-100 mt-3" %>
+    <% end %>
+
+  <% elsif @offered && @show_phone %>
+    <%# 5.2 - pedido com telefone autorizado %>
+    <div class="help-result help-result-contact">
+      <h2 class="h6">Obrigado por ajudar! 💚</h2>
+      <p class="mb-1"><%= @help_request.user.username %> autorizou mostrar o telefone:</p>
+      <div class="help-phone"><%= @help_request.user.phone %></div>
+      <div class="d-flex gap-2 mt-2">
+        <%= link_to "📞 Ligar", "tel:#{@help_request.user.phone.gsub(/\D/, '')}", class: "btn btn-success flex-fill" %>
+        <%= link_to "WhatsApp", "https://wa.me/55#{@help_request.user.phone.gsub(/\D/, '')}",
+              class: "btn btn-outline-success flex-fill", target: "_blank", rel: "noopener" %>
+      </div>
+    </div>
+
+  <% elsif @offered %>
+    <%# 5.3 - pedido sem autorização: só a região %>
+    <div class="help-result help-result-region">
+      <h2 class="h6">Obrigado por ajudar! 💛</h2>
+      <p class="mb-2">Quem pediu <strong>não autorizou mostrar o telefone</strong>. Você pode ir até a região marcada no mapa.</p>
+      <%= link_to "Como chegar", "https://www.google.com/maps/dir/?api=1&destination=#{@help_request.latitude.round(5)},#{@help_request.longitude.round(5)}",
+            class: "btn btn-primary w-100", target: "_blank", rel: "noopener" %>
+    </div>
+
+  <% elsif @help_request.open? %>
+    <p class="small text-muted">
+      <%= @help_request.share_phone? ? "Ao clicar, você verá o telefone de quem pediu." : "Quem pediu preferiu não mostrar o telefone: você verá apenas a região." %>
+    </p>
+    <%= button_to "🙋 Posso ajudar", help_request_help_offers_path(@help_request), class: "btn btn-primary btn-lg w-100" %>
+  <% end %>
 </div>

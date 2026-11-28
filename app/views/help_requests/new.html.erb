@@ -1,5 +1,50 @@
-<%# Pessoa 5 %>
-<div class="container py-3">
-  <h1 class="h4">Preciso de ajuda</h1>
-  <p class="text-muted">Pessoa 5: em construção.</p>
+<%# Pessoa 5 - pedir ajuda (cenário 5.1) %>
+<% content_for :title, "Pedir ajuda · Alerta Clima" %>
+<div class="container py-3 help-page" style="max-width: 560px">
+  <%= link_to "← Voltar", help_requests_path, class: "text-decoration-none small" %>
+  <h1 class="h4 mt-2">Pedir ajuda</h1>
+
+  <%= form_with model: @help_request, data: { controller: "geolocation" } do |f| %>
+    <% if @help_request.errors.any? %>
+      <div class="alert alert-danger">
+        <% @help_request.errors.full_messages.uniq.each do |msg| %><div><%= msg %></div><% end %>
+      </div>
+    <% end %>
+
+    <fieldset class="mb-3">
+      <legend class="form-label fw-semibold fs-6">Do que você precisa?</legend>
+      <div class="help-kinds">
+        <% HelpRequest::KINDS.each do |key, info| %>
+          <label class="help-kind" style="--kind-color: <%= info[:color] %>">
+            <%= f.radio_button :kind, key, required: true %>
+            <span><b><%= info[:icon] %></b><%= info[:label] %></span>
+          </label>
+        <% end %>
+      </div>
+    </fieldset>
+
+    <div class="mb-3">
+      <%= f.label :description, "Descreva a situação", class: "form-label fw-semibold" %>
+      <%= f.text_area :description, rows: 3, maxlength: 280, required: true, class: "form-control",
+            placeholder: "Ex.: Estou ilhado com 2 pessoas, a água está subindo." %>
+    </div>
+
+    <div class="form-check help-check mb-3">
+      <%= f.check_box :share_phone, class: "form-check-input" %>
+      <%= f.label :share_phone, class: "form-check-label" do %>
+        <strong>Autorizo mostrar meu telefone</strong><br>
+        <small class="text-muted">Quem clicar em “Posso ajudar” verá seu número. Sem isso, verá apenas a região.</small>
+      <% end %>
+      <% if current_user.phone.blank? %>
+        <div class="small text-danger mt-1">Você ainda não cadastrou telefone no seu perfil.</div>
+      <% end %>
+    </div>
+
+    <%= f.hidden_field :latitude, data: { geolocation_target: "latitude" } %>
+    <%= f.hidden_field :longitude, data: { geolocation_target: "longitude" } %>
+    <p class="small text-muted" data-geolocation-target="status">📍 Obtendo sua localização…</p>
+
+    <%= f.submit "Enviar pedido", class: "btn btn-danger btn-lg w-100",
+          data: { geolocation_target: "submit", turbo_submits_with: "Enviando…" } %>
+  <% end %>
 </div>
