@@ -25,12 +25,12 @@
     body {
       margin: 0; background: var(--fundo); color: var(--texto);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      font-size: 20px; line-height: 1.4;
+      font-size: 17px; line-height: 1.45;
     }
     .tela { max-width: 520px; margin: 0 auto; padding: 16px 16px 40px; }
 
     .topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-    .marca { font-size: 28px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+    .marca { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
     .marca span { color: var(--azul); }
     .local { margin: 2px 0 0; font-size: 17px; color: var(--texto-2); }
     .trocar { font-size: 16px; padding: 10px 14px; min-height: 48px; border-radius: 12px; border: 2px solid var(--borda); background: var(--card); color: var(--texto); }
@@ -42,19 +42,19 @@
     .hoje.laranja { background: var(--laranja); }
     .hoje.vermelho { background: var(--vermelho); }
     .hoje .linha { display: flex; align-items: center; gap: 14px; }
-    .hoje .icone { font-size: 64px; line-height: 1; }
+    .hoje .icone { font-size: 52px; line-height: 1; }
     .hoje .selo { display: inline-block; font-size: 16px; font-weight: 700; background: rgba(0,0,0,0.22); padding: 4px 12px; border-radius: 999px; }
-    .hoje h2 { font-size: 28px; margin: 6px 0 0; line-height: 1.15; }
+    .hoje h2 { font-size: 23px; margin: 6px 0 0; line-height: 1.15; }
     .hoje .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; text-align: center; }
     .hoje .numeros div { background: rgba(0,0,0,0.18); border-radius: 12px; padding: 8px 4px; font-size: 15px; }
-    .hoje .numeros strong { display: block; font-size: 22px; }
+    .hoje .numeros strong { display: block; font-size: 19px; }
 
     /* Ligar: sempre visível */
     .ligar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
     .ligar a {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       min-height: 84px; border-radius: 16px; background: var(--card); border: 2px solid var(--vermelho);
-      color: var(--vermelho); text-decoration: none; font-weight: 800; font-size: 26px;
+      color: var(--vermelho); text-decoration: none; font-weight: 800; font-size: 22px;
     }
     .ligar a small { font-size: 14px; font-weight: 600; color: var(--texto-2); }
 
@@ -66,9 +66,9 @@
       padding: 14px 16px; min-height: 76px;
     }
     details.card > summary::-webkit-details-marker { display: none; }
-    summary .icone { font-size: 38px; line-height: 1; flex: 0 0 auto; }
-    summary .titulo { font-weight: 800; font-size: 21px; display: block; }
-    summary .resumo { color: var(--texto-2); font-size: 17px; display: block; }
+    summary .icone { font-size: 32px; line-height: 1; flex: 0 0 auto; }
+    summary .titulo { font-weight: 800; font-size: 18px; display: block; }
+    summary .resumo { color: var(--texto-2); font-size: 15px; display: block; }
     summary .seta { margin-left: auto; font-size: 26px; color: var(--azul); transition: transform 0.2s; }
     details[open] summary .seta { transform: rotate(90deg); }
     .faixa { width: 8px; align-self: stretch; border-radius: 6px; flex: 0 0 auto; }
@@ -97,7 +97,7 @@
 
     .oficial { display: inline-block; background: #1f2a44; color: #fff; font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
 
-    .botao { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; border-radius: 14px; border: 0; font-size: 20px; font-weight: 800; margin-top: 10px; text-decoration: none; cursor: pointer; }
+    .botao { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 52px; border-radius: 14px; border: 0; font-size: 17px; font-weight: 800; margin-top: 10px; text-decoration: none; cursor: pointer; }
     .botao.principal { background: var(--azul); color: #fff; }
     .botao.alerta { background: var(--vermelho); color: #fff; }
     .botao.leve { background: #e8eefb; color: var(--azul); }

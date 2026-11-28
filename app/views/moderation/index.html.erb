@@ -1,31 +1,28 @@
-<%# Pessoa 4 - painel de moderação (cenário 4.5) %>
-<div class="container py-3">
-  <h1 class="h4">Moderação</h1>
-  <p class="text-muted small">Posts escondidos depois de <%= Post::REPORT_LIMIT %> denúncias.</p>
+<%# Pessoa 4 - painel de moderação no visual em cards (cenário 4.5) %>
+<% content_for :title, "Moderação | Alerta Clima" %>
+<div class="tm">
+  <%= link_to "‹ Mural", posts_path, class: "tm-voltar" %>
+  <h1 class="tm-titulo-pagina">Moderação</h1>
+  <p class="tm-aviso">Avisos escondidos depois de <%= Post::REPORT_LIMIT %> denúncias.</p>
 
   <% if @posts.empty? %>
-    <p class="text-muted">Nenhum post escondido no momento.</p>
+    <section class="tm-bloco"><p>✅ Nenhum aviso escondido no momento.</p></section>
   <% end %>
 
   <% @posts.each do |post| %>
-    <article class="card mb-3" id="<%= dom_id(post, :moderation) %>">
+    <article class="tm-post" id="<%= dom_id(post, :moderation) %>">
       <% if post.photo.attached? %>
-        <%= image_tag url_for(post.photo), class: "card-img-top", alt: "Foto do post", style: "max-height: 240px; object-fit: cover;" %>
+        <%= image_tag url_for(post.photo), alt: "Foto do aviso" %>
       <% end %>
-      <div class="card-body">
-        <p class="mb-2"><%= simple_format(post.content) %></p>
-        <p class="small text-muted mb-2">
-          <strong><%= post.user.username %></strong> · <%= post.neighborhood.name %> ·
-          <%= post.reports_count %> denúncias
-        </p>
-        <div class="d-flex gap-2">
-          <%= button_to "Restaurar", restore_post_path(post), method: :patch, class: "btn btn-outline-success btn-sm" %>
-          <%= button_to "Apagar", post_path(post), method: :delete, class: "btn btn-outline-danger btn-sm",
-                form: { data: { turbo_confirm: "Apagar este post de vez?" } } %>
+      <div class="tm-post-corpo">
+        <%= simple_format(post.content) %>
+        <span class="tm-detalhe"><strong><%= post.user.username %></strong> · <%= post.neighborhood.name %> · <%= post.reports_count %> denúncias</span>
+        <div class="tm-post-acoes">
+          <%= button_to "Restaurar", restore_post_path(post), method: :patch, class: "tm-link" %>
+          <%= button_to "Apagar", post_path(post), method: :delete, class: "tm-link perigo",
+                form: { data: { turbo_confirm: "Apagar este aviso de vez?" } } %>
         </div>
       </div>
     </article>
   <% end %>
-
-  <p><%= link_to "Voltar ao mural", posts_path %></p>
 </div>

@@ -1,30 +1,46 @@
-<%# Pessoa 6 (cenário 6.3) %>
-<div class="container py-3">
-  <h1 class="h4 mb-3">Mapa</h1>
+<%# Pessoa 6 (cenário 6.3) - aba Mapa no visual em cards %>
+<% content_for :title, "Mapa | Alerta Clima" %>
+<div class="tm">
+  <h1 class="tm-titulo-pagina">Abrigos e ajuda</h1>
 
   <% if @neighborhood.nil? %>
-    <p class="text-muted">Cadastre seu bairro no perfil para ver os abrigos mais próximos.</p>
-  <% elsif @shelters.empty? %>
-    <p class="text-muted">Nenhum abrigo cadastrado ainda.</p>
+    <section class="tm-bloco"><p>Cadastre seu bairro no Perfil para ver os abrigos mais perto.</p></section>
   <% else %>
-    <p class="text-muted">Abrigos mais perto de <%= @neighborhood.name %>:</p>
+    <% points = @shelters.map { |s| { lat: s.latitude.to_f, lng: s.longitude.to_f, icon: "🏫", kind: s.name, url: s.directions_url } } %>
+    <div class="tm-mapa"
+         data-controller="map"
+         data-map-points-value="<%= points.to_json %>"
+         data-map-center-value="<%= { latitude: @neighborhood.latitude, longitude: @neighborhood.longitude }.to_json %>"
+         data-map-zoom-value="15"
+         role="img" aria-label="Mapa com os abrigos mais perto de <%= @neighborhood.name %>"></div>
 
-    <div class="list-group">
-      <% @shelters.each do |shelter| %>
-        <div class="list-group-item">
-          <div class="d-flex justify-content-between align-items-start gap-2">
-            <div>
-              <h2 class="h6 mb-1"><%= shelter.name %></h2>
-              <p class="mb-1 text-muted small"><%= shelter.address %></p>
-              <p class="mb-0 small">
-                <%= number_with_precision(shelter.distance_km_to(@neighborhood.latitude, @neighborhood.longitude), precision: 1) %> km
-                <% if shelter.phone.present? %> · <%= shelter.phone %><% end %>
-              </p>
+    <% if @shelters.empty? %>
+      <section class="tm-bloco"><p>Nenhum abrigo cadastrado ainda.</p></section>
+    <% else %>
+      <p class="tm-aviso">Abrigos mais perto de <%= @neighborhood.name %>:</p>
+      <ul class="tm-dias-grade">
+        <% @shelters.each do |shelter| %>
+          <li class="tm-bloco tm-abrigo">
+            <div class="tm-abrigo-linha">
+              <span class="icone" aria-hidden="true">🏫</span>
+              <span>
+                <strong><%= shelter.name %></strong>
+                <span class="tm-detalhe"><%= shelter.address %></span>
+                <span class="tm-detalhe"><%= distance_label(shelter.distance_km_to(@neighborhood.latitude, @neighborhood.longitude)) %><% if shelter.phone.present? %> · tel. <%= shelter.phone %><% end %></span>
+              </span>
             </div>
-            <%= link_to "Como chegar", shelter.directions_url, target: "_blank", rel: "noopener", class: "btn btn-sm btn-primary flex-shrink-0" %>
-          </div>
-        </div>
-      <% end %>
-    </div>
+            <%= link_to "🗺️ Como chegar", shelter.directions_url, target: "_blank", rel: "noopener", class: "tm-botao principal" %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
   <% end %>
+
+  <%= link_to "🤝 Pedidos de ajuda perto de mim", help_requests_path, class: "tm-botao leve" %>
+
+  <nav class="tm-ligar" aria-label="Ligar para emergência" style="margin-top: 14px;">
+    <% [["199", "Defesa Civil", "🛟"], ["193", "Bombeiros", "🚒"], ["192", "SAMU", "🚑"]].each do |numero, nome, icone| %>
+      <a href="tel:<%= numero %>" aria-label="Ligar para <%= nome %>, <%= numero %>"><span aria-hidden="true"><%= icone %></span><%= numero %><small><%= nome %></small></a>
+    <% end %>
+  </nav>
 </div>
