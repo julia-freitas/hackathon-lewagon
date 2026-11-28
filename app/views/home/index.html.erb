@@ -1,9 +1,10 @@
 <%# Pessoa 2 - tela Início em cards: tudo na primeira tela, detalhes ao tocar %>
+<% neighborhood_name = current_user.address_neighborhood_name %>
 <div class="tm">
   <header class="tm-topo">
     <div>
       <h1 class="tm-marca">Alerta <span>Clima</span></h1>
-      <p class="tm-local"><%= icon(:pin) %> <%= @neighborhood ? "#{@neighborhood.name}, Rio de Janeiro" : "Bairro não selecionado" %></p>
+      <p class="tm-local"><%= icon(:pin) %> <%= neighborhood_name ? "#{neighborhood_name}, Rio de Janeiro" : "Bairro não selecionado" %></p>
     </div>
     <%= link_to "Trocar local", edit_user_registration_path, class: "tm-trocar" %>
   </header>
@@ -26,6 +27,8 @@
     </section>
   <% elsif @neighborhood %>
     <p class="tm-bloco" role="status">Ainda não há previsão disponível para <%= @neighborhood.name %>.</p>
+  <% elsif neighborhood_name %>
+    <p class="tm-bloco" role="status">O Alerta Clima ainda não oferece previsão e alertas para <%= neighborhood_name %>.</p>
   <% else %>
     <p class="tm-bloco" role="status">Selecione um bairro em “Trocar local” para ver a previsão e os alertas.</p>
   <% end %>

@@ -56,6 +56,10 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to profile_path
     assert_equal "Pechincha", user.reload.address_neighborhood_name
     assert_nil user.neighborhood
+
+    get root_path
+    assert_select ".tm-local", text: "Pechincha, Rio de Janeiro"
+    assert_select ".tm-hoje, .tm-alerta", count: 0
   end
 
   test "requires the current password before changing the password" do
