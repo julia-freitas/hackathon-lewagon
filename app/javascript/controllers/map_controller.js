@@ -2,7 +2,7 @@
 //
 // Uso:
 //   <div data-controller="map"
-//        data-map-points-value='[{"lat":..,"lng":..,"radius":300,"color":"#d7263d","icon":"🚤","kind":"Resgate","url":"/help_requests/1"}]'
+//        data-map-points-value='[{"lat":..,"lng":..,"radius":300,"color":"#d7263d","icon":"sos","kind":"Resgate","url":"/help_requests/1"}]'
 //        data-map-center-value='{"latitude":-22.9,"longitude":-43.17}'
 //        data-map-bounds-value='{"south":..,"west":..,"north":..,"east":..}'
 //        data-map-focus-value="1" data-map-locate-value="true"></div>
@@ -36,6 +36,7 @@ function loadLeaflet() {
 export default class extends Controller {
   static values = {
     points: Array,
+    icons: Object,
     center: Object,
     bounds: Object,
     focus: String,
@@ -77,6 +78,7 @@ export default class extends Controller {
   drawPoints(L) {
     this.layers = []
     this.pointsValue.forEach(point => {
+      const markerIcon = Object.hasOwn(this.iconsValue, point.icon) ? this.iconsValue[point.icon] : null
       const go = () => { if (!point.url) return; if (window.Turbo) window.Turbo.visit(point.url); else window.location = point.url }
       if (point.radius) {
         const circle = L.circle([point.lat, point.lng], {
@@ -90,10 +92,10 @@ export default class extends Controller {
         if (point.kind) circle.bindTooltip(point.kind)
         this.layers.push({ point, layer: circle })
       }
-      if (point.icon || !point.radius) {
+      if (markerIcon || !point.radius) {
         const marker = L.marker([point.lat, point.lng], {
-          icon: point.icon
-            ? L.divIcon({ className: "", html: `<div class="map-pin">${point.icon}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] })
+          icon: markerIcon
+            ? L.divIcon({ className: "", html: `<div class="map-pin">${markerIcon}</div>`, iconSize: [32, 32], iconAnchor: [16, 16] })
             : new L.Icon.Default(),
           title: point.kind || ""
         }).addTo(this.map).on("click", go)
