@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_28_163756) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_28_180001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -66,6 +66,31 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_163756) do
     t.datetime "updated_at", null: false
     t.index ["neighborhood_id", "date"], name: "index_forecasts_on_neighborhood_id_and_date", unique: true
     t.index ["neighborhood_id"], name: "index_forecasts_on_neighborhood_id"
+  end
+
+  create_table "help_offers", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "help_request_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["help_request_id"], name: "index_help_offers_on_help_request_id"
+    t.index ["user_id", "help_request_id"], name: "index_help_offers_on_user_id_and_help_request_id", unique: true
+    t.index ["user_id"], name: "index_help_offers_on_user_id"
+  end
+
+  create_table "help_requests", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "kind", null: false
+    t.text "description", null: false
+    t.float "latitude", null: false
+    t.float "longitude", null: false
+    t.boolean "share_phone", default: false, null: false
+    t.string "status", default: "open", null: false
+    t.integer "help_offers_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["status"], name: "index_help_requests_on_status"
+    t.index ["user_id"], name: "index_help_requests_on_user_id"
   end
 
   create_table "neighborhoods", force: :cascade do |t|
@@ -126,6 +151,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_163756) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "alerts", "neighborhoods"
   add_foreign_key "forecasts", "neighborhoods"
+  add_foreign_key "help_offers", "help_requests", on_delete: :cascade
+  add_foreign_key "help_offers", "users", on_delete: :cascade
+  add_foreign_key "help_requests", "users", on_delete: :cascade
   add_foreign_key "posts", "neighborhoods"
   add_foreign_key "posts", "users"
   add_foreign_key "reports", "posts"

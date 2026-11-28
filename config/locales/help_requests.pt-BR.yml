@@ -1,0 +1,13 @@
+# Pessoa 5 - nomes em português para as mensagens de erro dos pedidos de ajuda
+pt-BR:
+  activerecord:
+    models:
+      help_request: Pedido de ajuda
+      help_offer: Oferta de ajuda
+    attributes:
+      help_request:
+        kind: Tipo de ajuda
+        description: Descrição
+        latitude: Localização
+        longitude: Localização
+        share_phone: Autorizo mostrar meu telefone
