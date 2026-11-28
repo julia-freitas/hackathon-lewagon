@@ -1,0 +1,315 @@
+<%# Mockup visual do Tempo +: tudo na primeira tela, em cards que abrem ao tocar. %>
+<%
+  nomes_nivel = { "verde" => "Tranquilo", "amarelo" => "Atenção", "laranja" => "Cuidado", "vermelho" => "Perigo" }
+%>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tempo + (mockup)</title>
+  <style>
+    :root {
+      --fundo: #f3f5f8;
+      --card: #ffffff;
+      --texto: #14181f;
+      --texto-2: #4a5361;
+      --borda: #d9dee6;
+      --verde: #1b7f3b;
+      --amarelo: #f2c200;
+      --laranja: #e06400;
+      --vermelho: #c62828;
+      --azul: #0b57d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--fundo); color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 20px; line-height: 1.4;
+    }
+    .tela { max-width: 520px; margin: 0 auto; padding: 16px 16px 40px; }
+
+    .topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .marca { font-size: 28px; font-weight: 800; margin: 0; letter-spacing: -0.5px; }
+    .marca span { color: var(--azul); }
+    .local { margin: 2px 0 0; font-size: 17px; color: var(--texto-2); }
+    .trocar { font-size: 16px; padding: 10px 14px; min-height: 48px; border-radius: 12px; border: 2px solid var(--borda); background: var(--card); color: var(--texto); }
+
+    /* Cartão principal: o dia de hoje */
+    .hoje { border-radius: 20px; color: #fff; padding: 18px; margin-bottom: 14px; }
+    .hoje.verde { background: var(--verde); }
+    .hoje.amarelo { background: var(--amarelo); color: #1d1a00; }
+    .hoje.laranja { background: var(--laranja); }
+    .hoje.vermelho { background: var(--vermelho); }
+    .hoje .linha { display: flex; align-items: center; gap: 14px; }
+    .hoje .icone { font-size: 64px; line-height: 1; }
+    .hoje .selo { display: inline-block; font-size: 16px; font-weight: 700; background: rgba(0,0,0,0.22); padding: 4px 12px; border-radius: 999px; }
+    .hoje h2 { font-size: 28px; margin: 6px 0 0; line-height: 1.15; }
+    .hoje .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; text-align: center; }
+    .hoje .numeros div { background: rgba(0,0,0,0.18); border-radius: 12px; padding: 8px 4px; font-size: 15px; }
+    .hoje .numeros strong { display: block; font-size: 22px; }
+
+    /* Ligar: sempre visível */
+    .ligar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .ligar a {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 84px; border-radius: 16px; background: var(--card); border: 2px solid var(--vermelho);
+      color: var(--vermelho); text-decoration: none; font-weight: 800; font-size: 26px;
+    }
+    .ligar a small { font-size: 14px; font-weight: 600; color: var(--texto-2); }
+
+    /* Cards que abrem ao tocar */
+    details.card { background: var(--card); border: 2px solid var(--borda); border-radius: 18px; margin-bottom: 12px; overflow: hidden; }
+    details.card[open] { border-color: var(--azul); }
+    details.card > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px; min-height: 76px;
+    }
+    details.card > summary::-webkit-details-marker { display: none; }
+    summary .icone { font-size: 38px; line-height: 1; flex: 0 0 auto; }
+    summary .titulo { font-weight: 800; font-size: 21px; display: block; }
+    summary .resumo { color: var(--texto-2); font-size: 17px; display: block; }
+    summary .seta { margin-left: auto; font-size: 26px; color: var(--azul); transition: transform 0.2s; }
+    details[open] summary .seta { transform: rotate(90deg); }
+    .faixa { width: 8px; align-self: stretch; border-radius: 6px; flex: 0 0 auto; }
+    .faixa.laranja { background: var(--laranja); }
+
+    .conteudo { padding: 0 16px 16px; border-top: 1px solid var(--borda); }
+    .conteudo p { margin: 12px 0; }
+
+    .passos { list-style: none; padding: 0; margin: 12px 0; }
+    .passos li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--borda); }
+    .passos li:last-child { border-bottom: 0; }
+    .passos .num { flex: 0 0 36px; height: 36px; border-radius: 50%; background: var(--azul); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .passos .icone { font-size: 28px; }
+
+    .bolinhas { display: flex; gap: 6px; margin-top: 4px; }
+    .bolinhas i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; }
+    .verde-bg { background: var(--verde); } .amarelo-bg { background: var(--amarelo); }
+    .laranja-bg { background: var(--laranja); } .vermelho-bg { background: var(--vermelho); }
+
+    .dias { list-style: none; padding: 0; margin: 12px 0; }
+    .dias li { display: grid; grid-template-columns: 56px 40px 1fr auto; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--borda); }
+    .dias li:last-child { border-bottom: 0; }
+    .dias .icone { font-size: 28px; }
+    .dias .nivel { font-size: 14px; font-weight: 700; color: #fff; padding: 3px 10px; border-radius: 999px; }
+    .dias .nivel.amarelo-bg { color: #1d1a00; }
+
+    .oficial { display: inline-block; background: #1f2a44; color: #fff; font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+
+    .botao { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; border-radius: 14px; border: 0; font-size: 20px; font-weight: 800; margin-top: 10px; text-decoration: none; cursor: pointer; }
+    .botao.principal { background: var(--azul); color: #fff; }
+    .botao.alerta { background: var(--vermelho); color: #fff; }
+    .botao.leve { background: #e8eefb; color: var(--azul); }
+
+    .lista { list-style: none; padding: 0; margin: 12px 0; }
+    .lista li { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--borda); }
+    .lista li:last-child { border-bottom: 0; }
+    .lista .icone { font-size: 30px; }
+    .lista .detalhe { display: block; font-size: 15px; color: var(--texto-2); }
+    .confirmado { font-size: 13px; font-weight: 700; color: var(--verde); }
+
+    .rodape { font-size: 15px; color: var(--texto-2); text-align: center; margin-top: 18px; }
+    .etiqueta-mockup { text-align: center; font-size: 14px; color: var(--texto-2); margin-bottom: 8px; }
+
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 4px solid #ffb300; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+<main class="tela">
+  <p class="etiqueta-mockup">Mockup — dados de exemplo</p>
+
+  <header class="topo">
+    <div>
+      <h1 class="marca">Tempo <span>+</span></h1>
+      <p class="local">📍 <%= @local %></p>
+    </div>
+    <button class="trocar" type="button">Trocar local</button>
+  </header>
+
+  <%# 1. O dia de hoje: sempre aberto, é a resposta principal %>
+  <section class="hoje <%= @hoje[:nivel] %>" aria-label="Tempo de hoje">
+    <div class="linha">
+      <div class="icone" aria-hidden="true"><%= @hoje[:icone] %></div>
+      <div>
+        <span class="selo"><%= nomes_nivel[@hoje[:nivel]] %></span>
+        <h2><%= @hoje[:frase] %></h2>
+      </div>
+    </div>
+    <div class="numeros">
+      <div><strong><%= @hoje[:chance] %>%</strong>chance de chuva</div>
+      <div><strong><%= @hoje[:minima] %>° a <%= @hoje[:maxima] %>°</strong>temperatura</div>
+      <div><strong><%= @hoje[:vento] %> km/h</strong>vento</div>
+    </div>
+  </section>
+
+  <%# 2. Ligar: sempre visível, sem precisar abrir nada %>
+  <nav class="ligar" aria-label="Ligar para emergência">
+    <% @telefones.each do |tel| %>
+      <a href="tel:<%= tel[:numero] %>" aria-label="Ligar para <%= tel[:nome] %>, <%= tel[:numero] %>">
+        <span aria-hidden="true"><%= tel[:icone] %></span>
+        <%= tel[:numero] %>
+        <small><%= tel[:nome] %></small>
+      </a>
+    <% end %>
+  </nav>
+
+  <%# 3. Alerta oficial %>
+  <details class="card">
+    <summary>
+      <span class="faixa <%= @alerta_oficial[:nivel] %>" aria-hidden="true"></span>
+      <span class="icone" aria-hidden="true">⚠️</span>
+      <span>
+        <span class="titulo">Alerta de <%= @alerta_oficial[:titulo].downcase %></span>
+        <span class="resumo"><%= @alerta_oficial[:quando] %></span>
+      </span>
+      <span class="seta" aria-hidden="true">›</span>
+    </summary>
+    <div class="conteudo" data-ler>
+      <p><span class="oficial">Oficial · <%= @alerta_oficial[:orgao] %></span></p>
+      <p><strong>Quando:</strong> <%= @alerta_oficial[:quando] %></p>
+      <p><strong>Onde:</strong> <%= @alerta_oficial[:area] %></p>
+      <p>Este aviso é da Defesa Civil e vale mais do que a previsão do app.</p>
+      <button class="botao leve" type="button" data-ouvir>🔊 Ouvir</button>
+    </div>
+  </details>
+
+  <%# 4. O que fazer agora %>
+  <details class="card" open>
+    <summary>
+      <span class="icone" aria-hidden="true">✅</span>
+      <span>
+        <span class="titulo">O que fazer agora</span>
+        <span class="resumo">3 passos simples</span>
+      </span>
+      <span class="seta" aria-hidden="true">›</span>
+    </summary>
+    <div class="conteudo" data-ler>
+      <ol class="passos">
+        <% @o_que_fazer.each_with_index do |passo, i| %>
+          <li>
+            <span class="num"><%= i + 1 %></span>
+            <span class="icone" aria-hidden="true"><%= passo[:icone] %></span>
+            <span><%= passo[:texto] %></span>
+          </li>
+        <% end %>
+      </ol>
+      <button class="botao leve" type="button" data-ouvir>🔊 Ouvir</button>
+    </div>
+  </details>
+
+  <%# 5. Próximos 7 dias %>
+  <details class="card">
+    <summary>
+      <span class="icone" aria-hidden="true">📅</span>
+      <span>
+        <span class="titulo">Próximos 7 dias</span>
+        <span class="bolinhas" aria-label="Cores dos próximos dias">
+          <% @semana.each do |d| %><i class="<%= d[:nivel] %>-bg" title="<%= d[:dia] %>"></i><% end %>
+        </span>
+      </span>
+      <span class="seta" aria-hidden="true">›</span>
+    </summary>
+    <div class="conteudo" data-ler>
+      <ul class="dias">
+        <% @semana.each do |d| %>
+          <li>
+            <strong><%= d[:dia] %></strong>
+            <span class="icone" aria-hidden="true"><%= d[:icone] %></span>
+            <span><%= d[:frase] %>, até <%= d[:max] %>°</span>
+            <span class="nivel <%= d[:nivel] %>-bg"><%= nomes_nivel[d[:nivel]] %></span>
+          </li>
+        <% end %>
+      </ul>
+      <button class="botao leve" type="button" data-ouvir>🔊 Ouvir</button>
+    </div>
+  </details>
+
+  <%# 6. Ajuda entre vizinhos %>
+  <details class="card">
+    <summary>
+      <span class="icone" aria-hidden="true">🤝</span>
+      <span>
+        <span class="titulo">Pedir ou oferecer ajuda</span>
+        <span class="resumo"><%= @pedidos_perto %> pedidos perto de você</span>
+      </span>
+      <span class="seta" aria-hidden="true">›</span>
+    </summary>
+    <div class="conteudo">
+      <a class="botao alerta" href="#">🆘 Preciso de ajuda</a>
+      <a class="botao principal" href="#">🙋 Quero ajudar</a>
+      <p>Sua localização aparece só de forma aproximada. Em risco de vida, ligue 193.</p>
+    </div>
+  </details>
+
+  <%# 7. Mural do bairro %>
+  <details class="card">
+    <summary>
+      <span class="icone" aria-hidden="true">📢</span>
+      <span>
+        <span class="titulo">Mural do bairro</span>
+        <span class="resumo"><%= @mural.size %> avisos de vizinhos</span>
+      </span>
+      <span class="seta" aria-hidden="true">›</span>
+    </summary>
+    <div class="conteudo">
+      <ul class="lista">
+        <% @mural.each do |aviso| %>
+          <li>
+            <span class="icone" aria-hidden="true"><%= aviso[:icone] %></span>
+            <span>
+              <%= aviso[:texto] %>
+              <span class="detalhe"><%= aviso[:quando] %>
+                <% if aviso[:confirmado] %> · <span class="confirmado">✔ Confirmado por vizinhos</span><% end %>
+              </span>
+            </span>
+          </li>
+        <% end %>
+      </ul>
+      <a class="botao principal" href="#">📷 Avisar o bairro</a>
+    </div>
+  </details>
+
+  <%# 8. Serviços perto %>
+  <details class="card">
+    <summary>
+      <span class="icone" aria-hidden="true">🏠</span>
+      <span>
+        <span class="titulo">Abrigos e serviços perto</span>
+        <span class="resumo">Mais perto: <%= @servicos.first[:distancia] %></span>
+      </span>
+      <span class="seta" aria-hidden="true">›</span>
+    </summary>
+    <div class="conteudo">
+      <ul class="lista">
+        <% @servicos.each do |s| %>
+          <li>
+            <span class="icone" aria-hidden="true"><%= s[:icone] %></span>
+            <span><%= s[:nome] %><span class="detalhe"><%= s[:distancia] %> daqui</span></span>
+          </li>
+        <% end %>
+      </ul>
+      <a class="botao principal" href="#">🗺️ Como chegar</a>
+    </div>
+  </details>
+
+  <p class="rodape">Atualizado <%= @atualizado %>.<br>O Tempo + ajuda, mas não substitui a Defesa Civil. Siga sempre os avisos oficiais.</p>
+</main>
+
+<script>
+  // Botão "Ouvir": lê o conteúdo do card em voz alta, em português.
+  document.querySelectorAll("[data-ouvir]").forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      if (!("speechSynthesis" in window)) return;
+      var bloco = botao.closest("[data-ler]");
+      var texto = bloco.innerText.replace("🔊 Ouvir", "");
+      window.speechSynthesis.cancel();
+      var fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = "pt-BR";
+      fala.rate = 0.9;
+      window.speechSynthesis.speak(fala);
+    });
+  });
+</script>
+</body>
+</html>
