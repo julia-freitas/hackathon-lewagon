@@ -1,5 +1,6 @@
 <%# Pessoa 4 %>
 <div class="container py-3">
   <h1 class="h4">Editar post</h1>
-  <p class="text-muted">Pessoa 4: em construção.</p>
+  <%= render "form", post: @post %>
+  <p class="mt-3"><%= link_to "Voltar ao mural", posts_path(neighborhood_id: @post.neighborhood_id) %></p>
 </div>

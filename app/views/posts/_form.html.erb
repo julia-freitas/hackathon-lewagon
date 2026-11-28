@@ -1,0 +1,18 @@
+<%# Pessoa 4 - formulário de post (cenários 4.1, 4.2) %>
+<%= simple_form_for post, html: { data: { controller: "photo" } } do |f| %>
+  <%= f.error_notification message: "Confira os campos marcados." %>
+  <%= f.input :content, label: "O que está acontecendo?", as: :text,
+        input_html: { rows: 4 }, placeholder: "Ex.: rua alagada perto da escola, evitem passar por aqui" %>
+  <%= f.association :neighborhood, label: "Bairro", include_blank: false, collection: Neighborhood.order(:name) %>
+  <%= f.input :street, label: "Rua", required: false, hint: "Só o nome da rua, sem o número da casa." %>
+  <%= f.input :photo, as: :file, label: "Foto (opcional)", required: false,
+        hint: "Até 10 MB. A localização escondida na foto é removida antes do envio.",
+        input_html: { accept: "image/*", data: { photo_target: "input", action: "change->photo#strip" } } %>
+  <% if post.persisted? && post.photo.attached? %>
+    <div class="form-check mb-3">
+      <%= check_box_tag "post[remove_photo]", "1", false, class: "form-check-input", id: "post_remove_photo" %>
+      <%= label_tag "post_remove_photo", "Remover a foto atual", class: "form-check-label" %>
+    </div>
+  <% end %>
+  <%= f.button :submit, post.persisted? ? "Salvar" : "Publicar", class: "btn btn-primary w-100" %>
+<% end %>

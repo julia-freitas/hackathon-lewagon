@@ -2,6 +2,8 @@
 # Rodar com: bin/rails db:seed (apaga e recria tudo)
 
 puts "Limpando..."
+Report.destroy_all
+Post.destroy_all
 Alert.destroy_all
 Forecast.destroy_all
 User.destroy_all
@@ -51,4 +53,12 @@ rocinha = bairros.first
   )
 end
 
-puts "Pronto: #{Neighborhood.count} bairros, #{Forecast.count} previsões, #{Alert.count} alertas, #{User.count} usuários."
+puts "Criando posts do mural (Pessoa 4)..."
+maria = User.find_by(username: "maria")
+joao = User.find_by(username: "joao")
+Post.create!(user: maria, neighborhood: rocinha, street: "Estrada da Gávea",
+             content: "Começou a descer muita água na escadaria perto da creche. Cuidado ao passar.")
+Post.create!(user: joao, neighborhood: rocinha, street: "Rua 1",
+             content: "Árvore caída bloqueando metade da rua. Já avisamos a Defesa Civil.")
+
+puts "Pronto: #{Neighborhood.count} bairros, #{Forecast.count} previsões, #{Alert.count} alertas, #{User.count} usuários, #{Post.count} posts."
