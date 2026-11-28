@@ -1,5 +1,41 @@
-<%# Pessoa 2 %>
-<div class="container py-3">
-  <h1 class="h4">Início</h1>
-  <p class="text-muted">Pessoa 2: em construção.</p>
+<% content_for :title, "Início | Alerta Clima" %>
+
+<div class="scope2-page">
+  <%= render "shared/alert_banner", alert: @alert %>
+  <%= render "shared/scope2_data_notice" %>
+
+  <header class="scope2-hero">
+    <p class="scope2-eyebrow">Olá, <%= current_user.username %></p>
+    <h1>Como está o tempo hoje?</h1>
+    <p><%= @neighborhood ? @neighborhood.name : "Cadastre seu bairro para ver a previsão local." %></p>
+  </header>
+
+  <% if @today_forecast %>
+    <section class="scope2-card scope2-today <%= level_css_class(@today_forecast.level) %>" aria-label="Previsão de hoje">
+      <div class="scope2-weather-icon" aria-hidden="true"><%= weather_icon(@today_forecast) %></div>
+      <div>
+        <p class="scope2-card-kicker"><%= weather_label(@today_forecast) %></p>
+        <h2><%= metric_value(@today_forecast.temp_max, unit: " °C") %></h2>
+        <p>Chuva: <%= metric_value(@today_forecast.rain_probability, unit: "%") %> · <%= level_label(@today_forecast.level) %></p>
+      </div>
+      <%= link_to "Ver relatório de hoje", forecast_path(@today_forecast), class: "scope2-link" %>
+    </section>
+  <% elsif @neighborhood %>
+    <section class="scope2-card scope2-empty"><h2>Previsão indisponível</h2><p>Ainda não há dados para hoje.</p></section>
+  <% end %>
+
+  <section class="scope2-actions" aria-label="Ações rápidas">
+    <%= link_to checklist_path, class: "scope2-action scope2-action-primary" do %>
+      <span aria-hidden="true">✓</span><strong>Abrir checklist</strong><small>Prepare itens importantes</small>
+    <% end %>
+    <%= link_to new_help_request_path, class: "scope2-action scope2-action-danger" do %>
+      <span aria-hidden="true">SOS</span><strong>Preciso de ajuda</strong><small>Faça um pedido</small>
+    <% end %>
+    <%= link_to help_requests_path, class: "scope2-action" do %>
+      <span aria-hidden="true">⌖</span><strong>Pedidos perto de mim</strong><small>Veja quem precisa</small>
+    <% end %>
+    <%= link_to calendar_path, class: "scope2-action" do %>
+      <span aria-hidden="true">▦</span><strong>Calendário</strong><small>Próximos 7 dias</small>
+    <% end %>
+  </section>
 </div>

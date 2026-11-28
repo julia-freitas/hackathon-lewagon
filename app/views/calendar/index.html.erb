@@ -1,5 +1,31 @@
-<%# Pessoa 2 %>
-<div class="container py-3">
-  <h1 class="h4">Calendário</h1>
-  <p class="text-muted">Pessoa 2: em construção.</p>
+<% content_for :title, "Calendário | Alerta Clima" %>
+
+<div class="scope2-page">
+  <header class="scope2-page-header">
+    <%= link_to "← Início", root_path, class: "scope2-back" %>
+    <p class="scope2-eyebrow">Previsão do seu bairro</p>
+    <h1>Próximos 7 dias</h1>
+  </header>
+
+  <%= render "shared/scope2_data_notice" %>
+
+  <% unless current_user.neighborhood %>
+    <div class="scope2-card scope2-empty"><p>Cadastre seu bairro para consultar o calendário.</p></div>
+  <% end %>
+
+  <div class="scope2-calendar" aria-label="Previsão para os próximos sete dias">
+    <% @dates.each do |date| %>
+      <% forecast = @forecasts[date] %>
+      <% card = capture do %>
+        <article class="scope2-day-card <%= forecast ? level_css_class(forecast.level) : "level-unknown" %>">
+          <p class="scope2-day-name"><%= date == Date.current ? "Hoje" : scope2_weekday(date).capitalize %></p>
+          <time datetime="<%= date.iso8601 %>"><%= date.strftime("%d/%m") %></time>
+          <span class="scope2-weather-icon" aria-hidden="true"><%= weather_icon(forecast) %></span>
+          <strong><%= weather_label(forecast) %></strong>
+          <small><%= forecast ? level_label(forecast.level) : "Sem dados" %></small>
+        </article>
+      <% end %>
+      <%= forecast ? link_to(card, forecast_path(forecast), class: "scope2-day-link", aria: { label: "Ver relatório de #{scope2_short_date(date)}" }) : card %>
+    <% end %>
+  </div>
 </div>

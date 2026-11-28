@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   get "calendar", to: "calendar#index"
   resources :forecasts, only: :show
   get "checklist", to: "checklists#show", as: :checklist
-  patch "checklist/items/:id", to: "checklists#toggle", as: :toggle_checklist_item
+  patch "checklist/items/:checklist_item_id", to: "checks#update", as: :toggle_checklist_item
 
   # ---------- Pessoa 3: Contas e perfil ----------
   get "profile", to: "profiles#show", as: :profile

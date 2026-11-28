@@ -13,3 +13,87 @@ body.has-tabbar { padding-bottom: 72px; }
 }
 .tabbar a { color: #6c757d; text-decoration: none; font-size: 14px; }
 .tabbar a.active { color: #0d6efd; font-weight: 600; }
+
+/* Escopo 2: componentes mobile-first de clima e preparação. */
+:root {
+  --scope2-ink: #17212b;
+  --scope2-muted: #5d6b78;
+  --scope2-surface: #ffffff;
+  --scope2-brand: #075985;
+  --scope2-green: #16794b;
+  --scope2-yellow: #a16207;
+  --scope2-orange: #c2410c;
+  --scope2-red: #b42318;
+}
+
+.scope2-page { max-width: 760px; margin: 0 auto; padding: 16px; color: var(--scope2-ink); }
+.scope2-page h1, .scope2-page h2, .scope2-page p { margin-top: 0; }
+.scope2-page-header { margin-bottom: 20px; }
+.scope2-page-header h1 { font-size: clamp(1.65rem, 7vw, 2.35rem); font-weight: 800; }
+.scope2-back, .scope2-link { color: var(--scope2-brand); font-weight: 700; text-decoration-thickness: 2px; }
+.scope2-eyebrow, .scope2-card-kicker { margin-bottom: 4px; color: var(--scope2-muted); font-size: .82rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.scope2-hero { margin: -16px -16px 18px; padding: 28px 20px 24px; color: #fff; background: linear-gradient(135deg, #075985, #0284c7); }
+.scope2-hero .scope2-eyebrow { color: #dbeafe; }
+.scope2-hero h1 { font-size: clamp(1.7rem, 7vw, 2.45rem); font-weight: 800; }
+.scope2-card { padding: 18px; border: 1px solid #dbe3ea; border-radius: 16px; background: var(--scope2-surface); box-shadow: 0 4px 16px rgb(15 23 42 / 7%); }
+.scope2-today { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; margin-bottom: 18px; border-left: 7px solid; }
+.scope2-today .scope2-link { grid-column: 1 / -1; }
+.scope2-weather-icon { display: block; font-size: 2rem; line-height: 1; }
+.scope2-alert-banner { display: flex; gap: 12px; margin-bottom: 16px; padding: 14px; border: 1px solid; border-left-width: 7px; border-radius: 14px; background: #fff; }
+.scope2-alert-banner p { margin: 3px 0 0; }
+.scope2-alert-icon { min-width: 2rem; font-weight: 900; text-align: center; }
+.scope2-alert-empty { color: #285943; border-color: #79b99b; background: #effbf5; }
+.level-green { color: #125c3a; border-color: var(--scope2-green); background-color: #effbf5; }
+.level-yellow { color: #714a04; border-color: var(--scope2-yellow); background-color: #fffbea; }
+.level-orange { color: #8e300b; border-color: var(--scope2-orange); background-color: #fff4ed; }
+.level-red { color: #8f1d15; border-color: var(--scope2-red); background-color: #fff1f0; }
+.level-unknown { color: #4b5563; border-color: #9ca3af; background-color: #f8fafc; }
+.scope2-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.scope2-action { display: flex; min-height: 124px; flex-direction: column; justify-content: center; padding: 16px; color: var(--scope2-ink); border: 1px solid #cbd5e1; border-radius: 16px; background: #fff; text-decoration: none; }
+.scope2-action > span { margin-bottom: 8px; color: var(--scope2-brand); font-size: 1.35rem; font-weight: 900; }
+.scope2-action small { margin-top: 4px; color: var(--scope2-muted); }
+.scope2-action-primary { color: #fff; border-color: var(--scope2-brand); background: var(--scope2-brand); }
+.scope2-action-primary > span, .scope2-action-primary small { color: #fff; }
+.scope2-action-danger > span { color: var(--scope2-red); }
+.scope2-calendar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.scope2-day-link { color: inherit; text-decoration: none; }
+.scope2-day-card { display: flex; min-height: 168px; height: 100%; flex-direction: column; gap: 7px; padding: 14px; border: 1px solid; border-top-width: 7px; border-radius: 14px; }
+.scope2-day-card .scope2-weather-icon { margin: 8px 0 2px; }
+.scope2-day-name { margin-bottom: 0; font-weight: 800; text-transform: capitalize; }
+.scope2-day-card small { margin-top: auto; }
+.scope2-level-badge { display: inline-block; padding: 7px 11px; border: 1px solid; border-radius: 999px; font-weight: 800; }
+.scope2-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.scope2-metrics article { display: flex; min-height: 120px; flex-direction: column; padding: 14px; border: 1px solid #dbe3ea; border-radius: 14px; background: #fff; }
+.scope2-metrics article span { font-size: 1.3rem; }
+.scope2-metrics article strong { margin-top: auto; font-size: 1.35rem; }
+.scope2-metrics article small { color: var(--scope2-muted); }
+.scope2-guidance, .scope2-heat { margin-top: 16px; }
+.scope2-guidance li, .scope2-heat li { margin-bottom: 8px; }
+.scope2-heat { border-color: #e07a28; background: #fff8ed; }
+.scope2-source { color: var(--scope2-muted); font-size: .85rem; }
+.scope2-progress-card { margin-bottom: 16px; }
+.scope2-progress-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.scope2-progress-card progress { width: 100%; height: 18px; accent-color: var(--scope2-green); }
+.scope2-progress-card > p { margin: 8px 0 0; color: var(--scope2-muted); font-size: .82rem; }
+.scope2-save-status { min-height: 1.25em; }
+.scope2-alert-context { padding: 10px 12px; border-radius: 10px; background: #eaf6fc; }
+.scope2-checklist { display: grid; gap: 10px; }
+.scope2-check-item { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; min-height: 68px; padding: 12px 14px; border: 1px solid #dbe3ea; border-radius: 14px; background: #fff; }
+.scope2-check-item input[type="checkbox"] { width: 25px; height: 25px; accent-color: var(--scope2-green); }
+.scope2-check-item label { display: flex; flex-direction: column; cursor: pointer; font-weight: 700; }
+.scope2-check-item label small { color: #8f1d15; font-weight: 500; }
+.scope2-manual-save { padding: 7px 9px; color: var(--scope2-brand); border: 1px solid #9fbccc; border-radius: 8px; background: #fff; font-size: .78rem; font-weight: 700; }
+.scope2-empty { text-align: center; color: var(--scope2-muted); }
+.scope2-demo-notice { margin-bottom: 16px; padding: 10px 12px; color: #634b00; border: 1px solid #d8b84c; border-radius: 10px; background: #fffbea; font-size: .86rem; }
+
+@media (min-width: 640px) {
+  .scope2-page { padding: 28px; }
+  .scope2-hero { margin: -28px -28px 24px; padding: 36px 28px; border-radius: 0 0 24px 24px; }
+  .scope2-calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .scope2-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .scope2-actions { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scope2-page * { scroll-behavior: auto !important; transition: none !important; }
+}

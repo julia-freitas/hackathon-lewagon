@@ -1,5 +1,37 @@
-<%# Pessoa 2 %>
-<div class="container py-3">
-  <h1 class="h4">Relatório do dia</h1>
-  <p class="text-muted">Pessoa 2: em construção.</p>
+<% content_for :title, "Relatório do dia | Alerta Clima" %>
+<% guidance = guidance_for(@forecast) %>
+
+<div class="scope2-page">
+  <header class="scope2-page-header">
+    <%= link_to "← Calendário", calendar_path, class: "scope2-back" %>
+    <p class="scope2-eyebrow"><%= @forecast.neighborhood.name %></p>
+    <h1>Relatório de <%= scope2_long_date(@forecast.date) %></h1>
+    <span class="scope2-level-badge <%= level_css_class(@forecast.level) %>"><%= level_icon(@forecast.level) %> <%= level_label(@forecast.level) %></span>
+  </header>
+
+  <%= render "shared/scope2_data_notice" %>
+
+  <section class="scope2-metrics" aria-label="Detalhes da previsão">
+    <article><span aria-hidden="true">☔</span><strong><%= metric_value(@forecast.rain_probability, unit: "%") %></strong><small>Chance de chuva</small></article>
+    <article><span aria-hidden="true">💧</span><strong><%= metric_value(@forecast.rain_mm, unit: " mm") %></strong><small>Volume de chuva</small></article>
+    <article><span aria-hidden="true">↓</span><strong><%= metric_value(@forecast.temp_min, unit: " °C") %></strong><small>Temperatura mínima</small></article>
+    <article><span aria-hidden="true">↑</span><strong><%= metric_value(@forecast.temp_max, unit: " °C") %></strong><small>Temperatura máxima</small></article>
+    <article><span aria-hidden="true">💨</span><strong><%= metric_value(@forecast.wind_kmh, unit: " km/h") %></strong><small>Vento</small></article>
+  </section>
+
+  <section class="scope2-guidance scope2-card">
+    <h2><span aria-hidden="true"><%= guidance[:icon] %></span> <%= guidance[:title] %></h2>
+    <ul><% guidance[:items].each do |item| %><li><%= item %></li><% end %></ul>
+  </section>
+
+  <% if extreme_heat?(@forecast) %>
+    <section class="scope2-heat scope2-card" aria-labelledby="heat-title">
+      <h2 id="heat-title">🌡️ Cuidados com o calor extremo</h2>
+      <ul><% heat_guidance.each do |item| %><li><%= item %></li><% end %></ul>
+      <p class="scope2-source">
+        Fontes: <%= link_to "Ondas de calor", "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/o/ondas-de-calor", target: "_blank", rel: "noopener" %>
+        e <%= link_to "Insolação", "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/insolacao/insolacao/", target: "_blank", rel: "noopener" %>, do Ministério da Saúde.
+      </p>
+    </section>
+  <% end %>
 </div>

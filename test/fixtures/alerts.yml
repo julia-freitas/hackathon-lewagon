@@ -1,0 +1,11 @@
+current_rain:
+  neighborhood: rocinha
+  kind: chuva
+  level: laranja
+  starts_on: <%= Date.current %>
+
+other_alert:
+  neighborhood: vidigal
+  kind: vento
+  level: amarelo
+  starts_on: <%= Date.current %>

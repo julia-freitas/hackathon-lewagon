@@ -1,0 +1,13 @@
+beatriz:
+  email: beatriz@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  username: beatriz
+  neighborhood: rocinha
+  risk_area: morro
+
+other_user:
+  email: outra@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  username: outra
+  neighborhood: vidigal
+  risk_area: nenhum

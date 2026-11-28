@@ -7,6 +7,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   belongs_to :neighborhood, optional: true
+  has_many :checks, dependent: :restrict_with_error
 
   validates :username, presence: true, uniqueness: { case_sensitive: false }
   validates :risk_area, inclusion: { in: RISK_AREAS }, allow_blank: true

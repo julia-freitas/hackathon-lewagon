@@ -1,1 +1,17 @@
-<%# Pessoa 2 - faixa de alerta no topo do Início (plano B das notificações, cenário 6.2) %>
+<% if alert.present? %>
+  <section class="scope2-alert-banner <%= level_css_class(alert.level) %>" role="status" aria-label="Alerta climático">
+    <span class="scope2-alert-icon" aria-hidden="true"><%= level_icon(alert.level) %></span>
+    <div>
+      <strong><%= level_label(alert.level) %>: <%= alert.kind.to_s.capitalize %></strong>
+      <p>
+        <%= alert.starts_on == Date.current ? "Alerta para hoje" : "Alerta para #{scope2_short_date(alert.starts_on)}" %>
+        no seu bairro. Acompanhe as orientações oficiais.
+      </p>
+    </div>
+  </section>
+<% else %>
+  <section class="scope2-alert-banner scope2-alert-empty" role="status">
+    <span aria-hidden="true">✓</span>
+    <p><strong>Nenhum alerta para hoje ou amanhã.</strong> Continue acompanhando as atualizações.</p>
+  </section>
+<% end %>
