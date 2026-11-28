@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_28_190001) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_28_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -73,6 +73,24 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_190001) do
     t.index ["checklist_item_id"], name: "index_checks_on_checklist_item_id"
     t.index ["user_id", "checklist_item_id", "alert_id"], name: "index_checks_on_user_item_alert", unique: true
     t.index ["user_id"], name: "index_checks_on_user_id"
+  end
+
+  create_table "demo_runs", force: :cascade do |t|
+    t.bigint "neighborhood_id", null: false
+    t.date "date", null: false
+    t.bigint "alert_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["alert_id"], name: "index_demo_runs_on_alert_id"
+    t.index ["neighborhood_id", "date"], name: "index_demo_runs_on_neighborhood_id_and_date", unique: true
+    t.index ["neighborhood_id"], name: "index_demo_runs_on_neighborhood_id"
+  end
+
+  create_table "forecast_runs", force: :cascade do |t|
+    t.boolean "success", default: false, null: false
+    t.text "message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "forecasts", force: :cascade do |t|
@@ -197,6 +215,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_190001) do
   add_foreign_key "checks", "alerts"
   add_foreign_key "checks", "checklist_items"
   add_foreign_key "checks", "users"
+  add_foreign_key "demo_runs", "alerts", on_delete: :nullify
+  add_foreign_key "demo_runs", "neighborhoods", on_delete: :cascade
   add_foreign_key "forecasts", "neighborhoods"
   add_foreign_key "help_offers", "help_requests", on_delete: :cascade
   add_foreign_key "help_offers", "users", on_delete: :cascade
