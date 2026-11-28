@@ -1,0 +1,8 @@
+<%# Pessoa 6: barra de abas fixa embaixo %>
+<nav class="tabbar">
+  <%= link_to "Início", root_path, class: ("active" if current_page?(root_path)) %>
+  <%= link_to "Calendário", calendar_path, class: ("active" if current_page?(calendar_path)) %>
+  <%= link_to "Mural", posts_path, class: ("active" if current_page?(posts_path)) %>
+  <%= link_to "Mapa", map_path, class: ("active" if current_page?(map_path)) %>
+  <%= link_to "Perfil", profile_path, class: ("active" if current_page?(profile_path)) %>
+</nav>

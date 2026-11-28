@@ -1,0 +1,64 @@
+# Dados fictícios para todo o time trabalhar sem depender da API do clima.
+# Rodar com: bin/rails db:seed (apaga e recria tudo)
+
+puts "Limpando..."
+Report.destroy_all
+Post.destroy_all
+Alert.destroy_all
+Forecast.destroy_all
+User.destroy_all
+Neighborhood.destroy_all
+
+puts "Criando bairros..."
+# Coordenadas aproximadas do centro de cada bairro: conferir no Google Maps.
+bairros = [
+  { name: "Rocinha", latitude: -22.9881, longitude: -43.2480 },
+  { name: "Maré", latitude: -22.8590, longitude: -43.2430 },
+  { name: "Complexo do Alemão", latitude: -22.8610, longitude: -43.2700 },
+  { name: "Jacarezinho", latitude: -22.8870, longitude: -43.2580 },
+  { name: "Cidade de Deus", latitude: -22.9490, longitude: -43.3630 }
+].map { |attrs| Neighborhood.create!(attrs) }
+
+puts "Criando previsões de 7 dias..."
+hoje = Date.current
+bairros.each do |bairro|
+  7.times do |i|
+    dia = hoje + i
+    attrs =
+      case i
+      when 1 # amanhã: tempestade
+        { rain_probability: 95, rain_mm: 80, temp_min: 21, temp_max: 26, wind_kmh: 70, level: "vermelho" }
+      when 3 # dia de calor extremo
+        { rain_probability: 5, rain_mm: 0, temp_min: 27, temp_max: 38, wind_kmh: 10, level: "laranja" }
+      else
+        { rain_probability: rand(10..40), rain_mm: rand(0..5).to_f, temp_min: rand(20..23), temp_max: rand(28..32), wind_kmh: rand(8..20), level: "verde" }
+      end
+    Forecast.create!(attrs.merge(neighborhood: bairro, date: dia, fetched_at: Time.current))
+  end
+
+  Alert.create!(neighborhood: bairro, kind: "chuva", level: "vermelho", starts_on: hoje + 1)
+  Alert.create!(neighborhood: bairro, kind: "calor", level: "laranja", starts_on: hoje + 3)
+end
+
+puts "Criando usuários..."
+rocinha = bairros.first
+[
+  { username: "admin", email: "admin@teste.com", admin: true },
+  { username: "maria", email: "maria@teste.com", risk_area: "morro", vulnerable_people: true },
+  { username: "joao", email: "joao@teste.com", risk_area: "rua que alaga" }
+].each do |attrs|
+  User.create!(
+    attrs.merge(password: "123456", phone: "21999990000", cep: "22451000",
+                street: "Estrada da Gávea", neighborhood: rocinha)
+  )
+end
+
+puts "Criando posts do mural (Pessoa 4)..."
+maria = User.find_by(username: "maria")
+joao = User.find_by(username: "joao")
+Post.create!(user: maria, neighborhood: rocinha, street: "Estrada da Gávea",
+             content: "Começou a descer muita água na escadaria perto da creche. Cuidado ao passar.")
+Post.create!(user: joao, neighborhood: rocinha, street: "Rua 1",
+             content: "Árvore caída bloqueando metade da rua. Já avisamos a Defesa Civil.")
+
+puts "Pronto: #{Neighborhood.count} bairros, #{Forecast.count} previsões, #{Alert.count} alertas, #{User.count} usuários, #{Post.count} posts."
