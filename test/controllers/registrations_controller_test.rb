@@ -14,11 +14,12 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     get edit_user_registration_path
     assert_response :success
     assert_select "input[name='user[cep]']"
-    assert_select "select[name='user[neighborhood_id]'] option", text: "Taquara"
+    assert_select "input[name='user[address_neighborhood]'][required]"
+    assert_select "datalist option[value='Taquara']"
 
     put user_registration_path, params: {
       user: { username: "bia", email: "bia@example.com", cep: "22710-000",
-              neighborhood_id: taquara.id, current_password: "password123" }
+              address_neighborhood: " taquara ", current_password: "password123" }
     }
 
     assert_redirected_to profile_path
@@ -30,6 +31,31 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     get root_path
     assert_select ".tm-local", text: "Taquara, Rio de Janeiro"
     assert_select "[role=status]", text: /Ainda não há previsão disponível para Taquara/
+  end
+
+  test "requires a neighborhood when creating an account" do
+    assert_no_difference "User.count" do
+      post user_registration_path, params: {
+        user: { username: "sem_bairro", email: "sem_bairro@example.com", password: "senha-segura-123",
+                password_confirmation: "senha-segura-123" }
+      }
+    end
+
+    assert_response :unprocessable_content
+    assert_select "#error_explanation", text: /Bairro/
+  end
+
+  test "keeps a manually entered neighborhood without using another neighborhood forecast" do
+    user = users(:beatriz)
+    sign_in user
+
+    put user_registration_path, params: {
+      user: { cep: "", address_neighborhood: "Pechincha", current_password: "password123" }
+    }
+
+    assert_redirected_to profile_path
+    assert_equal "Pechincha", user.reload.address_neighborhood_name
+    assert_nil user.neighborhood
   end
 
   test "requires the current password before changing the password" do
@@ -52,8 +78,8 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
         user: {
           username: "novo_vizinho",
           email: "novo_vizinho@example.com",
-          cep: "22710-000",
-          neighborhood_id: neighborhoods(:rocinha).id,
+          cep: "22451-000",
+          address_neighborhood: "Rocinha",
           password: "senha-segura-123",
           password_confirmation: "senha-segura-123"
         }
@@ -63,7 +89,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to root_path
     user = User.find_by!(email: "novo_vizinho@example.com")
     assert_equal "novo_vizinho", user.username
-    assert_equal "22710-000", user.cep
+    assert_equal "22451-000", user.cep
     assert_equal neighborhoods(:rocinha), user.neighborhood
   end
 
@@ -75,6 +101,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
         user: {
           username: "outro_vizinho",
           email: existing.email,
+          address_neighborhood: "Rocinha",
           password: "senha-segura-123",
           password_confirmation: "senha-segura-123"
         }

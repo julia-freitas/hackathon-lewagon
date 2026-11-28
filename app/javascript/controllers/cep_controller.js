@@ -12,21 +12,57 @@ export default class extends Controller {
     this.request = null
   }
 
-  clear() {
+  changeCep() {
+    this.editNeighborhood()
+    this.inputTarget.setCustomValidity("")
+    if (this.filledNeighborhood === this.neighborhoodTarget.value) this.neighborhoodTarget.value = ""
+    this.filledNeighborhood = null
+    if (this.validCep(this.inputTarget.value.trim())) this.lookup()
+  }
+
+  editNeighborhood() {
     this.request?.abort()
     this.request = null
     this.buttonTarget.disabled = false
     this.statusTarget.textContent = ""
-    this.neighborhoodTarget.value = ""
   }
 
-  async lookup() {
+  async beforeSubmit(event) {
+    const form = this.inputTarget.form
+    if (event.target !== form) return
+    if (this.inputTarget.validity.customError) {
+      event.preventDefault()
+      this.inputTarget.reportValidity()
+      return
+    }
+    if (!this.request) return
+
+    event.preventDefault()
+    if (this.waitingToSubmit) return
+
+    this.waitingToSubmit = true
+    await this.pendingLookup
+    this.waitingToSubmit = false
+    if (form.isConnected) form.requestSubmit(event.submitter || undefined)
+  }
+
+  validCep(value) {
+    return /^[0-9]{5}-?[0-9]{3}$/.test(value)
+  }
+
+  lookup() {
+    if (this.request) return
     const value = this.inputTarget.value.trim()
-    if (!/^[0-9]{5}-?[0-9]{3}$/.test(value)) {
+    if (!this.validCep(value)) {
       this.statusTarget.textContent = "Informe um CEP de 8 dígitos."
       return
     }
 
+    this.pendingLookup = this.fetchAddress(value)
+    return this.pendingLookup
+  }
+
+  async fetchAddress(value) {
     const request = new AbortController()
     this.request = request
     this.buttonTarget.disabled = true
@@ -49,12 +85,22 @@ export default class extends Controller {
         return
       }
 
-      const city = [address.localidade, address.uf].filter(Boolean).join(" / ")
-      const description = [address.logradouro, address.bairro, city].filter(Boolean).join(" · ")
-      const option = this.findNeighborhood(address)
-      if (option) this.neighborhoodTarget.value = option.value
-      const message = option ? "Bairro selecionado. Salve para usar a previsão desse local." : "Bairro indisponível para previsão. Confira a lista de bairros disponíveis."
-      this.statusTarget.textContent = [description, message].filter(Boolean).join(". ")
+      if (address.ibge !== "3304557") {
+        const message = "Informe um CEP da cidade do Rio de Janeiro ou deixe o CEP em branco."
+        this.inputTarget.setCustomValidity(message)
+        this.statusTarget.textContent = message
+        return
+      }
+
+      const neighborhood = address.bairro?.trim()
+      if (!neighborhood) {
+        this.statusTarget.textContent = "Este CEP não informa o bairro. Digite o bairro manualmente."
+        return
+      }
+
+      this.neighborhoodTarget.value = neighborhood
+      this.filledNeighborhood = neighborhood
+      this.statusTarget.textContent = [address.logradouro, neighborhood, "Rio de Janeiro / RJ"].filter(Boolean).join(" · ")
     } catch {
       if (this.request === request) {
         this.statusTarget.textContent = "Não foi possível consultar o CEP agora. Você ainda pode salvar o formulário."
@@ -66,14 +112,5 @@ export default class extends Controller {
         this.buttonTarget.disabled = false
       }
     }
-  }
-
-  findNeighborhood(address) {
-    if (address.ibge !== "3304557" || !address.bairro) return
-
-    const neighborhood = address.bairro.trim().toLocaleLowerCase("pt-BR")
-    return Array.from(this.neighborhoodTarget.options).find(option =>
-      option.value && option.text.trim().toLocaleLowerCase("pt-BR") === neighborhood
-    )
   }
 }

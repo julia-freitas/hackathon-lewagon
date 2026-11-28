@@ -14,7 +14,11 @@
       <dt class="tm-aviso fw-semibold">E-mail</dt>
       <dd class="mb-3 text-break"><%= current_user.email %></dd>
       <dt class="tm-aviso fw-semibold">CEP</dt>
-      <dd class="mb-0"><%= current_user.cep.presence || "Não informado" %></dd>
+      <dd class="mb-3"><%= current_user.cep.presence || "Não informado" %></dd>
+      <dt class="tm-aviso fw-semibold">Bairro</dt>
+      <dd class="mb-3 text-break"><%= current_user.address_neighborhood_name || "Não informado" %></dd>
+      <dt class="tm-aviso fw-semibold">Cidade / Município e estado</dt>
+      <dd class="mb-0">Rio de Janeiro / RJ</dd>
     </dl>
     <%= link_to "Editar dados", edit_user_registration_path, class: "tm-botao principal mt-3" %>
   </section>
