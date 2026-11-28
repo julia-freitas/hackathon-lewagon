@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   get "calendar", to: "calendar#index"
   resources :forecasts, only: :show
   get "checklist", to: "checklists#show", as: :checklist
-  patch "checklist/items/:id", to: "checklists#toggle", as: :toggle_checklist_item
+  patch "checklist/items/:checklist_item_id", to: "checks#update", as: :toggle_checklist_item
 
   # ---------- Pessoa 3: Contas e perfil ----------
   get "profile", to: "profiles#show", as: :profile
@@ -36,7 +36,7 @@ Rails.application.routes.draw do
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
-  # ---------- Mockup visual do Tempo + (só para referência de design) ----------
+  # ---------- Mockup visual do Alerta Clima (só para referência de design) ----------
   get "mockup", to: "mockup#show", as: :mockup
 
   get "up" => "rails/health#show", as: :rails_health_check

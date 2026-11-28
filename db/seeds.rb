@@ -2,6 +2,7 @@
 # Rodar com: bin/rails db:seed (apaga e recria tudo)
 
 puts "Limpando..."
+Check.destroy_all
 Report.destroy_all
 Post.destroy_all
 Alert.destroy_all
@@ -79,4 +80,20 @@ puts "Criando abrigos (Pessoa 6)..."
     latitude: rocinha.latitude, longitude: rocinha.longitude, phone: "199" }
 ].each { |attrs| Shelter.create!(attrs) }
 
-puts "Pronto: #{Neighborhood.count} bairros, #{Forecast.count} previsões, #{Alert.count} alertas, #{User.count} usuários, #{Post.count} posts, #{Shelter.count} abrigos."
+
+puts "Criando itens do checklist (Pessoa 2)..."
+[
+  "Vela ou lanterna",
+  "Pilhas",
+  "Água para 2 dias",
+  "Documentos em saco plástico",
+  "Remédios",
+  "Mochila de emergência",
+  "Saber onde fica o abrigo"
+].each_with_index do |name, position|
+  item = ChecklistItem.find_or_initialize_by(name: name)
+  item.position = position
+  item.save!
+end
+
+puts "Pronto: #{Neighborhood.count} bairros, #{Forecast.count} previsões, #{Alert.count} alertas, #{User.count} usuários, #{Post.count} posts, #{Shelter.count} abrigos e #{ChecklistItem.count} itens de checklist."

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_28_180001) do
+ActiveRecord::Schema[7.2].define(version: 2026_11_28_190001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -50,6 +50,29 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_180001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["neighborhood_id"], name: "index_alerts_on_neighborhood_id"
+  end
+
+  create_table "checklist_items", force: :cascade do |t|
+    t.string "name", null: false
+    t.integer "position", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_checklist_items_on_name", unique: true
+    t.index ["position"], name: "index_checklist_items_on_position"
+    t.check_constraint "\"position\" >= 0", name: "checklist_items_position_non_negative"
+  end
+
+  create_table "checks", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "checklist_item_id", null: false
+    t.bigint "alert_id", null: false
+    t.boolean "checked", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["alert_id"], name: "index_checks_on_alert_id"
+    t.index ["checklist_item_id"], name: "index_checks_on_checklist_item_id"
+    t.index ["user_id", "checklist_item_id", "alert_id"], name: "index_checks_on_user_item_alert", unique: true
+    t.index ["user_id"], name: "index_checks_on_user_id"
   end
 
   create_table "forecasts", force: :cascade do |t|
@@ -171,6 +194,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_28_180001) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "alerts", "neighborhoods"
+  add_foreign_key "checks", "alerts"
+  add_foreign_key "checks", "checklist_items"
+  add_foreign_key "checks", "users"
   add_foreign_key "forecasts", "neighborhoods"
   add_foreign_key "help_offers", "help_requests", on_delete: :cascade
   add_foreign_key "help_offers", "users", on_delete: :cascade

@@ -8,6 +8,7 @@ class User < ApplicationRecord
 
   belongs_to :neighborhood, optional: true
   has_many :push_subscriptions, dependent: :destroy # Pessoa 6 (cenário 6.1)
+  has_many :checks, dependent: :destroy # Pessoa 2 (cenário 3.5: apagar conta apaga o checklist)
 
   validates :username, presence: true, uniqueness: { case_sensitive: false }
   validates :risk_area, inclusion: { in: RISK_AREAS }, allow_blank: true

@@ -1,0 +1,5 @@
+prepared_flashlight:
+  user: beatriz
+  checklist_item: flashlight
+  alert: current_rain
+  checked: true

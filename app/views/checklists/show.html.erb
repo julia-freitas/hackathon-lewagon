@@ -1,5 +1,39 @@
-<%# Pessoa 2 %>
-<div class="container py-3">
-  <h1 class="h4">Checklist</h1>
-  <p class="text-muted">Pessoa 2: em construção.</p>
+<%# Pessoa 2 - checklist no visual em cards (cenário 2.4) %>
+<% content_for :title, "Meu checklist | Alerta Clima" %>
+<div class="tm" data-controller="checklist">
+  <%= link_to "‹ Início", root_path, class: "tm-voltar" %>
+  <h1 class="tm-titulo-pagina">Meu checklist</h1>
+
+  <% if @alert %>
+    <section class="tm-progresso">
+      <strong data-checklist-target="progressText"><%= @percentage %>% preparada</strong>
+      <progress max="100" value="<%= @percentage %>" data-checklist-target="progress" aria-label="Progresso do checklist"><%= @percentage %>%</progress>
+      <p><span data-checklist-target="count"><%= @checked_count %> de <%= @items.size %> itens</span> · <span data-checklist-target="status" aria-live="polite"></span></p>
+    </section>
+
+    <p class="tm-aviso scope2-alert-context">Para o alerta de <strong><%= @alert.kind %></strong> de <%= day_name(@alert.starts_on) %>. Toque em cada item que você já tem.</p>
+
+    <section aria-label="Itens de preparação">
+      <% @items.each do |item| %>
+        <% check = @checks_by_item_id[item.id] %>
+        <%= form_with url: toggle_checklist_item_path(item), method: :patch,
+              class: "tm-check scope2-check-item", data: { action: "change->checklist#toggle" } do %>
+          <%= hidden_field_tag "check[checked]", "0", id: nil %>
+          <%= check_box_tag "check[checked]", "1", check&.checked?, id: "checklist_item_#{item.id}" %>
+          <%= label_tag "checklist_item_#{item.id}" do %>
+            <%= item.name %>
+            <% if item.name.downcase.include?("vela") %><small>Prefira lanterna. Vela aumenta o risco de incêndio.</small><% end %>
+          <% end %>
+          <%= submit_tag "Salvar", class: "scope2-manual-save" %>
+        <% end %>
+      <% end %>
+      <% if @items.empty? %><div class="tm-bloco scope2-empty"><p>Nenhum item cadastrado.</p></div><% end %>
+    </section>
+    <p class="tm-rodape">Estar com tudo marcado ajuda, mas não garante segurança. Siga a Defesa Civil.</p>
+  <% else %>
+    <section class="tm-bloco scope2-empty">
+      <h2>✅ Nenhum alerta disponível</h2>
+      <p>O checklist aparece quando houver um alerta para o seu bairro.</p>
+    </section>
+  <% end %>
 </div>
