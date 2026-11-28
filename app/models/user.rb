@@ -11,5 +11,6 @@ class User < ApplicationRecord
   has_many :checks, dependent: :destroy # Pessoa 2 (cenário 3.5: apagar conta apaga o checklist)
 
   validates :username, presence: true, uniqueness: { case_sensitive: false }
+  validates :cep, format: { with: /\A[0-9]{5}-?[0-9]{3}\z/ }, allow_blank: true, if: :will_save_change_to_cep?
   validates :risk_area, inclusion: { in: RISK_AREAS }, allow_blank: true
 end

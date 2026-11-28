@@ -1,0 +1,7 @@
+<div class="mb-3" data-controller="cep">
+  <%= f.input :cep, label: "CEP (opcional)", required: false,
+              input_html: { autocomplete: "postal-code", inputmode: "numeric", maxlength: 9,
+                            placeholder: "00000-000", data: { cep_target: "input", action: "input->cep#clear" } } %>
+  <button type="button" class="tm-botao leve" data-cep-target="button" data-action="cep#lookup" disabled>Consultar CEP</button>
+  <p class="form-text mb-0" role="status" data-cep-target="status"></p>
+</div>
