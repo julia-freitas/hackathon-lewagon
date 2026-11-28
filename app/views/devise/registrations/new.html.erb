@@ -21,6 +21,7 @@
                     label: "E-mail",
                     required: true,
                     input_html: { autocomplete: "email" } %>
+        <%= render "devise/registrations/cep_field", f: f %>
         <%= f.input :password,
                     label: "Senha",
                     required: true,

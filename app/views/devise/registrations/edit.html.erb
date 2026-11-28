@@ -13,8 +13,7 @@
       <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
         <p class="tm-aviso">Aguardando confirmação de <%= resource.unconfirmed_email %>.</p>
       <% end %>
-      <%= f.input :cep, label: "CEP", required: false, hint: "Exemplo: 22710-000.",
-                  input_html: { autocomplete: "postal-code", inputmode: "numeric", maxlength: 9 } %>
+      <%= render "devise/registrations/cep_field", f: f %>
     </section>
 
     <section class="tm-bloco tm-form-card" aria-labelledby="alterar-senha">

@@ -44,6 +44,7 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
         user: {
           username: "novo_vizinho",
           email: "novo_vizinho@example.com",
+          cep: "22710-000",
           password: "senha-segura-123",
           password_confirmation: "senha-segura-123"
         }
@@ -51,7 +52,9 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to root_path
-    assert_equal "novo_vizinho", User.find_by!(email: "novo_vizinho@example.com").username
+    user = User.find_by!(email: "novo_vizinho@example.com")
+    assert_equal "novo_vizinho", user.username
+    assert_equal "22710-000", user.cep
   end
 
   test "shows a duplicate email error in Portuguese and preserves the form" do
