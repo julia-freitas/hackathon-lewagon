@@ -24,3 +24,5 @@
 //     })
 //   )
 // })
+
+// Pessoa 6: eventos "push" e "notificationclick" (cenário 6.1)

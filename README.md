@@ -21,5 +21,5 @@ Usuários de teste (senha `123456`): `admin@teste.com` (admin), `maria@teste.com
 - `AlertNotifier.call(alert)` vazio: o escopo 1 chama, o escopo 6 preenche
 - Arquivos de PWA em `app/views/pwa`
 
-Cada pessoa trabalha na própria branch (`pessoa-1-clima`, `pessoa-2-calendario`...) e cria só as migrações das próprias tabelas.
+Cada pessoa trabalha na própria branch e só nos próprios arquivos: veja [docs/escopos.md](docs/escopos.md).
 As tarefas de cada pessoa estão na aba Tarefas do documento do time.

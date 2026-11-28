@@ -1,17 +1,40 @@
 Rails.application.routes.draw do
   devise_for :users
 
-  # Abas principais (cada escopo preenche o seu controller e as suas views)
-  root "home#index"                                  # Pessoa 2
-  get "calendar", to: "calendar#index"               # Pessoa 2
-  resources :posts                                   # Pessoa 4
-  resources :help_requests                           # Pessoa 5
-  get "map", to: "shelters#index", as: :map          # Pessoa 6
-  get "profile", to: "profiles#show", as: :profile   # Pessoa 3
+  # ---------- Pessoa 1: Clima e alertas ----------
+  post "demo/storm", to: "demo#storm", as: :demo_storm
+  namespace :admin do
+    resources :alerts, only: :index
+  end
 
-  get "up" => "rails/health#show", as: :rails_health_check
+  # ---------- Pessoa 2: Início, calendário, relatório e checklist ----------
+  root "home#index"
+  get "calendar", to: "calendar#index"
+  resources :forecasts, only: :show
+  get "checklist", to: "checklists#show", as: :checklist
+  patch "checklist/items/:id", to: "checklists#toggle", as: :toggle_checklist_item
 
-  # PWA (Pessoa 6)
+  # ---------- Pessoa 3: Contas e perfil ----------
+  get "profile", to: "profiles#show", as: :profile
+
+  # ---------- Pessoa 4: Mural e moderação ----------
+  resources :posts do
+    resources :reports, only: :create
+  end
+  get "moderation", to: "moderation#index", as: :moderation
+  patch "moderation/:id/restore", to: "moderation#restore", as: :restore_post
+
+  # ---------- Pessoa 5: Pedidos de ajuda ----------
+  resources :help_requests, only: %i[index show new create] do
+    resources :help_offers, only: :create
+    patch :resolve, on: :member
+  end
+
+  # ---------- Pessoa 6: App web, notificações e abrigos ----------
+  get "map", to: "shelters#index", as: :map
+  resources :push_subscriptions, only: :create
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+
+  get "up" => "rails/health#show", as: :rails_health_check
 end
