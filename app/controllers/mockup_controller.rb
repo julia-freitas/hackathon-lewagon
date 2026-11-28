@@ -1,4 +1,4 @@
-# Mockup visual do Tempo +: tela única em cards, com dados de exemplo.
+# Mockup visual do Alerta Clima: tela única em cards, com dados de exemplo.
 # Não usa banco nem login. Serve só para o time ter uma noção do design.
 class MockupController < ApplicationController
   skip_before_action :authenticate_user!

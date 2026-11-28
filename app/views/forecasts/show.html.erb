@@ -1,6 +1,6 @@
 <%# Pessoa 2 - relatório do dia no visual em cards (cenários 2.2, 2.3) %>
 <% guidance = guidance_for(@forecast) %>
-<% content_for :title, "#{day_label(@forecast.date)} | Tempo +" %>
+<% content_for :title, "#{day_label(@forecast.date)} | Alerta Clima" %>
 <div class="tm" data-controller="speak">
   <%= link_to "‹ Próximos 7 dias", calendar_path, class: "tm-voltar" %>
 

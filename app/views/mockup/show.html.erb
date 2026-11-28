@@ -1,4 +1,4 @@
-<%# Mockup visual do Tempo +: tudo na primeira tela, em cards que abrem ao tocar. %>
+<%# Mockup visual do Alerta Clima: tudo na primeira tela, em cards que abrem ao tocar. %>
 <%
   nomes_nivel = { "verde" => "Tranquilo", "amarelo" => "Atenção", "laranja" => "Cuidado", "vermelho" => "Perigo" }
 %>
@@ -7,7 +7,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Tempo + (mockup)</title>
+  <title>Alerta Clima (mockup)</title>
   <style>
     :root {
       --fundo: #f3f5f8;
@@ -121,7 +121,7 @@
 
   <header class="topo">
     <div>
-      <h1 class="marca">Tempo <span>+</span></h1>
+      <h1 class="marca">Alerta <span>Clima</span></h1>
       <p class="local">📍 <%= @local %></p>
     </div>
     <button class="trocar" type="button">Trocar local</button>
@@ -293,7 +293,7 @@
     </div>
   </details>
 
-  <p class="rodape">Atualizado <%= @atualizado %>.<br>O Tempo + ajuda, mas não substitui a Defesa Civil. Siga sempre os avisos oficiais.</p>
+  <p class="rodape">Atualizado <%= @atualizado %>.<br>O Alerta Clima ajuda, mas não substitui a Defesa Civil. Siga sempre os avisos oficiais.</p>
 </main>
 
 <script>

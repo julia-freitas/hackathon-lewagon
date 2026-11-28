@@ -1,4 +1,4 @@
-/* Visual "Tempo +" em cards: letra grande, cores fortes, áreas de toque >= 48px.
+/* Visual do Alerta Clima em cards: letra grande, cores fortes, áreas de toque >= 48px.
    Tudo dentro de .tm para não afetar as outras telas. */
 .tm {
   --tm-fundo: #f3f5f8; --tm-card: #fff; --tm-texto: #14181f; --tm-texto-2: #4a5361; --tm-borda: #d9dee6;
