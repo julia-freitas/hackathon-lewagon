@@ -1,5 +1,5 @@
 <%# Pessoa 4 %>
-<div class="container py-3">
+<div class="tm">
+  <%= link_to "‹ Mural", posts_path(neighborhood_id: @post.neighborhood_id), class: "tm-voltar" %>
   <%= render @post %>
-  <p><%= link_to "Voltar ao mural", posts_path(neighborhood_id: @post.neighborhood_id) %></p>
 </div>

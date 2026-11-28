@@ -1,0 +1,52 @@
+<%# Pessoa 3 - campos de perfil usados no cadastro e em Minha conta %>
+<div class="tm-campo">
+  <%= f.label :username, "Nome de usuário" %>
+  <%= f.text_field :username, autocomplete: "username", required: true %>
+  <span class="tm-detalhe">É o nome que aparece nos avisos do mural.</span>
+</div>
+<div class="tm-campo">
+  <%= f.label :email, "E-mail" %>
+  <%= f.email_field :email, autocomplete: "email", required: true %>
+</div>
+<div class="tm-campo">
+  <%= f.label :phone, "Telefone com DDD" %>
+  <%= f.telephone_field :phone, placeholder: "21 99999-0000", autocomplete: "tel" %>
+  <span class="tm-detalhe">Só aparece para quem for te ajudar, se você autorizar.</span>
+</div>
+
+<fieldset class="tm-grupo" data-controller="cep">
+  <legend>Onde você mora</legend>
+  <div class="tm-campo">
+    <%= f.label :cep, "CEP" %>
+    <div class="tm-linha-campo">
+      <%= f.text_field :cep, inputmode: "numeric", placeholder: "22451-000", data: { cep_target: "cep", action: "blur->cep#buscar" } %>
+      <button type="button" class="tm-botao leve pequeno" data-action="cep#localizar">Usar minha localização</button>
+    </div>
+    <span class="tm-mensagem" data-cep-target="mensagem" aria-live="polite"></span>
+  </div>
+  <div class="tm-campo">
+    <%= f.label :neighborhood_id, "Bairro" %>
+    <%= f.select :neighborhood_id,
+          Neighborhood.order(:name).map { |n| [ n.name, n.id, { "data-lat" => n.latitude, "data-lng" => n.longitude } ] },
+          { include_blank: "Escolha o bairro" }, { required: true, data: { cep_target: "bairro" } } %>
+  </div>
+  <div class="tm-campo">
+    <%= f.label :street, "Rua (sem o número)" %>
+    <%= f.text_field :street, data: { cep_target: "rua" } %>
+  </div>
+</fieldset>
+
+<fieldset class="tm-grupo">
+  <legend>Sua casa fica</legend>
+  <div class="tm-opcoes">
+    <% [["morro", "No morro ou encosta"], ["rio", "Perto de rio ou córrego"], ["rua que alaga", "Em rua que alaga"], ["nenhum", "Nenhum desses"]].each do |valor, texto| %>
+      <label class="tm-opcao"><%= f.radio_button :risk_area, valor %> <%= texto %></label>
+    <% end %>
+  </div>
+</fieldset>
+
+<fieldset class="tm-grupo">
+  <legend>Na sua casa</legend>
+  <label class="tm-opcao"><%= f.check_box :vulnerable_people %> Mora idoso, criança pequena ou pessoa acamada</label>
+  <label class="tm-opcao"><%= f.check_box :place_to_go %> Tenho para onde ir se precisar sair de casa</label>
+</fieldset>

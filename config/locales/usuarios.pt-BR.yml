@@ -1,0 +1,16 @@
+pt-BR:
+  activerecord:
+    models:
+      user: "Usuário"
+    attributes:
+      user:
+        username: "Nome de usuário"
+        email: "E-mail"
+        phone: "Telefone"
+        cep: "CEP"
+        street: "Rua"
+        neighborhood: "Bairro"
+        risk_area: "Onde fica a casa"
+        password: "Senha"
+        password_confirmation: "Repetição da senha"
+        current_password: "Senha atual"
