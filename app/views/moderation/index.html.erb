@@ -1,31 +1,36 @@
 <%# Pessoa 4 - painel de moderação (cenário 4.5) %>
-<div class="container py-3">
-  <h1 class="h4">Moderação</h1>
-  <p class="text-muted small">Posts escondidos depois de <%= Post::REPORT_LIMIT %> denúncias.</p>
+<% content_for :title, "Moderação · Alerta Clima" %>
+<div class="container py-3 ui-page">
+  <%= link_to "← Voltar ao mural", posts_path, class: "ui-back" %>
+  <div class="ui-head">
+    <h1>Moderação <span class="badge rounded-pill text-bg-danger"><%= @posts.size %></span></h1>
+  </div>
+  <p class="ui-meta">Posts escondidos depois de <%= Post::REPORT_LIMIT %> denúncias.</p>
 
   <% if @posts.empty? %>
-    <p class="text-muted">Nenhum post escondido no momento.</p>
-  <% end %>
-
-  <% @posts.each do |post| %>
-    <article class="card mb-3" id="<%= dom_id(post, :moderation) %>">
-      <% if post.photo.attached? %>
-        <%= image_tag url_for(post.photo), class: "card-img-top", alt: "Foto do post", style: "max-height: 240px; object-fit: cover;" %>
+    <div class="ui-card ui-empty"><span class="big" aria-hidden="true">✅</span>Nenhum post escondido no momento.</div>
+  <% else %>
+    <div class="ui-grid">
+      <% @posts.each do |post| %>
+        <article class="ui-card" id="<%= dom_id(post, :moderation) %>">
+          <% if post.photo.attached? %>
+            <div class="ui-card-photo"><%= image_tag url_for(post.photo), alt: "Foto do post", loading: "lazy" %></div>
+          <% end %>
+          <div class="d-flex gap-3 align-items-center">
+            <span class="ui-avatar" aria-hidden="true"><%= post.user.username.to_s.first %></span>
+            <div>
+              <div class="fw-semibold"><%= post.user.username %></div>
+              <div class="ui-meta">📍 <%= post.neighborhood.name %> · <span class="ui-pill">🚩 <%= post.reports_count %> denúncias</span></div>
+            </div>
+          </div>
+          <div class="ui-text"><%= simple_format(post.content) %></div>
+          <div class="ui-actions">
+            <%= button_to "Restaurar", restore_post_path(post), method: :patch, class: "btn btn-outline-success btn-sm rounded-pill" %>
+            <%= button_to "Apagar", post_path(post), method: :delete, class: "btn btn-outline-danger btn-sm rounded-pill",
+                  form: { data: { turbo_confirm: "Apagar este post de vez?" } } %>
+          </div>
+        </article>
       <% end %>
-      <div class="card-body">
-        <p class="mb-2"><%= simple_format(post.content) %></p>
-        <p class="small text-muted mb-2">
-          <strong><%= post.user.username %></strong> · <%= post.neighborhood.name %> ·
-          <%= post.reports_count %> denúncias
-        </p>
-        <div class="d-flex gap-2">
-          <%= button_to "Restaurar", restore_post_path(post), method: :patch, class: "btn btn-outline-success btn-sm" %>
-          <%= button_to "Apagar", post_path(post), method: :delete, class: "btn btn-outline-danger btn-sm",
-                form: { data: { turbo_confirm: "Apagar este post de vez?" } } %>
-        </div>
-      </div>
-    </article>
+    </div>
   <% end %>
-
-  <p><%= link_to "Voltar ao mural", posts_path %></p>
 </div>

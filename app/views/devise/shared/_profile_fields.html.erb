@@ -1,0 +1,22 @@
+<%# Pessoa 3 - campos de perfil usados no cadastro e em "Minha conta" (cenários 3.1 a 3.4) %>
+<div data-controller="cep">
+  <%= f.input :username, label: "Nome de usuário", required: true, input_html: { autocomplete: "username" } %>
+  <%= f.input :phone, label: "Telefone (com DDD)", required: false,
+                      hint: "Só aparece para quem for te ajudar, e só se você autorizar.",
+                      input_html: { type: "tel", autocomplete: "tel", inputmode: "tel" } %>
+  <%= f.input :cep, label: "CEP", required: false, hint: "Preenche a rua e sugere o bairro.",
+                    input_html: { inputmode: "numeric", maxlength: 9, autocomplete: "postal-code",
+                                  data: { cep_target: "cep", action: "blur->cep#lookup" } } %>
+  <p class="form-text" data-cep-target="status" role="status"></p>
+  <%= f.input :street, label: "Rua", required: false,
+                       input_html: { autocomplete: "street-address", data: { cep_target: "street" } } %>
+  <%= f.input :neighborhood_id, label: "Bairro", required: false,
+                                collection: Neighborhood.order(:name), label_method: :name, value_method: :id,
+                                include_blank: "Escolha seu bairro",
+                                input_html: { data: { cep_target: "neighborhood" } } %>
+  <%= f.input :risk_area, label: "Onde você mora", required: false,
+                          collection: User::RISK_AREAS.map { |a| [ a.capitalize, a ] },
+                          include_blank: "Escolha uma opção" %>
+  <%= f.input :vulnerable_people, as: :boolean, label: "Moram idosos, crianças ou pessoas com deficiência comigo" %>
+  <%= f.input :place_to_go, as: :boolean, label: "Tenho para onde ir se precisar sair de casa" %>
+</div>

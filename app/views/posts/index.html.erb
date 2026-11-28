@@ -1,24 +1,32 @@
-<%# Pessoa 4 - mural do bairro (cenário 4.1) %>
-<div class="container py-3">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h4 mb-0">Mural</h1>
-    <%= link_to "Novo post", new_post_path, class: "btn btn-primary btn-sm" %>
+<%# Pessoa 4 - mural do bairro (cenário 4.1), no estilo dos pedidos de ajuda %>
+<% content_for :title, "Mural · Alerta Clima" %>
+<div class="container py-3 ui-page">
+  <div class="ui-head">
+    <h1>Mural <span class="badge rounded-pill text-bg-primary"><%= @posts.size %></span></h1>
+    <% if current_user.admin? %>
+      <%= link_to "🛡️ Moderação", moderation_path, class: "btn btn-outline-secondary btn-sm rounded-pill" %>
+    <% end %>
   </div>
 
-  <%= form_with url: posts_path, method: :get, class: "mb-3" do %>
-    <label for="neighborhood_id" class="form-label small text-muted">Bairro</label>
-    <%= select_tag :neighborhood_id,
-          options_from_collection_for_select(@neighborhoods, :id, :name, @neighborhood&.id),
-          class: "form-select", onchange: "this.form.requestSubmit()" %>
-  <% end %>
+  <nav class="ui-chips" aria-label="Escolher bairro">
+    <% @neighborhoods.each do |neighborhood| %>
+      <%= link_to neighborhood.name, posts_path(neighborhood_id: neighborhood.id),
+            class: ("active" if neighborhood == @neighborhood), "aria-current": (neighborhood == @neighborhood ? "true" : nil) %>
+    <% end %>
+  </nav>
 
   <% if @posts.any? %>
-    <%= render @posts %>
+    <div class="ui-grid">
+      <%= render @posts %>
+    </div>
   <% else %>
-    <p class="text-muted">Ainda não há posts em <%= @neighborhood&.name %>. Seja a primeira pessoa a avisar o bairro.</p>
+    <div class="ui-card ui-empty">
+      <span class="big" aria-hidden="true">💬</span>
+      Ainda não há posts em <%= @neighborhood&.name %>.<br>Seja a primeira pessoa a avisar o bairro.
+    </div>
   <% end %>
 
-  <% if current_user.admin? %>
-    <p class="mt-4"><%= link_to "Painel de moderação", moderation_path %></p>
+  <%= link_to new_post_path, class: "btn btn-primary btn-lg rounded-pill help-fab shadow" do %>
+    ✍️ Novo post
   <% end %>
 </div>

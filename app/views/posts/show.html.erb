@@ -1,5 +1,6 @@
 <%# Pessoa 4 %>
-<div class="container py-3">
+<% content_for :title, "Post · Alerta Clima" %>
+<div class="container py-3 ui-page" style="max-width: 560px">
+  <%= link_to "← Voltar ao mural", posts_path(neighborhood_id: @post.neighborhood_id), class: "ui-back" %>
   <%= render @post %>
-  <p><%= link_to "Voltar ao mural", posts_path(neighborhood_id: @post.neighborhood_id) %></p>
 </div>

@@ -1,8 +1,21 @@
-<%# Pessoa 6: barra de abas fixa embaixo %>
-<nav class="tabbar">
-  <%= link_to "Início", root_path, class: ("active" if current_page?(root_path)) %>
-  <%= link_to "Calendário", calendar_path, class: ("active" if current_page?(calendar_path)) %>
-  <%= link_to "Mural", posts_path, class: ("active" if current_page?(posts_path)) %>
-  <%= link_to "Mapa", map_path, class: ("active" if current_page?(map_path)) %>
-  <%= link_to "Perfil", profile_path, class: ("active" if current_page?(profile_path)) %>
+<%# Pessoa 6: barra de abas fixa embaixo (ícones + texto; centralizada no computador) %>
+<nav class="tabbar" aria-label="Menu principal">
+  <%= link_to root_path, class: ("active" if current_page?(root_path)), "aria-current": (current_page?(root_path) ? "page" : nil) do %>
+    <span class="tab-icon" aria-hidden="true">🏠</span><span>Início</span>
+  <% end %>
+  <%= link_to calendar_path, class: ("active" if current_page?(calendar_path)) do %>
+    <span class="tab-icon" aria-hidden="true">📅</span><span>Calendário</span>
+  <% end %>
+  <%= link_to posts_path, class: ("active" if controller_name == "posts") do %>
+    <span class="tab-icon" aria-hidden="true">💬</span><span>Mural</span>
+  <% end %>
+  <%= link_to help_requests_path, class: ("active" if controller_name.in?(%w[help_requests help_offers])) do %>
+    <span class="tab-icon" aria-hidden="true">🆘</span><span>Ajuda</span>
+  <% end %>
+  <%= link_to map_path, class: ("active" if current_page?(map_path)) do %>
+    <span class="tab-icon" aria-hidden="true">🗺️</span><span>Mapa</span>
+  <% end %>
+  <%= link_to profile_path, class: ("active" if controller_name.in?(%w[profiles registrations])) do %>
+    <span class="tab-icon" aria-hidden="true">👤</span><span>Perfil</span>
+  <% end %>
 </nav>

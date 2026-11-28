@@ -1,32 +1,41 @@
-<%# Pessoa 4 - card de um post %>
-<article class="card mb-3" id="<%= dom_id(post) %>">
+<%# Pessoa 4 - card de um post, no estilo dos pedidos de ajuda %>
+<article class="ui-card" id="<%= dom_id(post) %>">
   <% if post.photo.attached? %>
-    <%= image_tag url_for(post.photo), class: "card-img-top", alt: "Foto do post de #{post.user.username}", style: "max-height: 320px; object-fit: cover;" %>
-  <% end %>
-  <div class="card-body">
-    <p class="card-text mb-2"><%= simple_format(post.content) %></p>
-    <p class="small text-muted mb-2">
-      <strong><%= post.user.username %></strong> ·
-      <%= post.neighborhood.name %><%= ", #{post.street}" if post.street.present? %> ·
-      há <%= time_ago_in_words(post.created_at) %>
-    </p>
-
-    <div class="d-flex gap-2 flex-wrap">
-      <% if post.editable_by?(current_user) %>
-        <%= link_to "Editar", edit_post_path(post), class: "btn btn-outline-secondary btn-sm" %>
-      <% end %>
-      <% if post.deletable_by?(current_user) %>
-        <%= button_to "Apagar", post_path(post), method: :delete, class: "btn btn-outline-danger btn-sm",
-              form: { data: { turbo_confirm: "Apagar este post?" } } %>
-      <% end %>
-      <% if post.user != current_user %>
-        <% if post.reported_by?(current_user) %>
-          <span class="small text-muted align-self-center">Você denunciou este post</span>
-        <% else %>
-          <%= button_to "Denunciar", post_reports_path(post), class: "btn btn-link btn-sm text-danger p-0",
-                form: { data: { turbo_confirm: "Denunciar este post como falso ou impróprio?" } } %>
-        <% end %>
-      <% end %>
+    <div class="ui-card-photo">
+      <%= image_tag url_for(post.photo), alt: "Foto do post de #{post.user.username}", loading: "lazy" %>
     </div>
+  <% end %>
+
+  <div class="d-flex gap-3 align-items-center">
+    <span class="ui-avatar" aria-hidden="true"><%= post.user.username.to_s.first %></span>
+    <div class="min-w-0">
+      <div class="fw-semibold">
+        <%= post.user.username %>
+        <% if post.user == current_user %><span class="badge text-bg-primary">Você</span><% end %>
+      </div>
+      <div class="ui-meta">
+        📍 <%= post.neighborhood.name %><%= " · #{post.street}" if post.street.present? %> · há <%= time_ago_in_words(post.created_at) %>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui-text"><%= simple_format(post.content) %></div>
+
+  <div class="ui-actions">
+    <% if post.editable_by?(current_user) %>
+      <%= link_to "Editar", edit_post_path(post), class: "btn btn-outline-secondary btn-sm rounded-pill" %>
+    <% end %>
+    <% if post.deletable_by?(current_user) %>
+      <%= button_to "Apagar", post_path(post), method: :delete, class: "btn btn-outline-danger btn-sm rounded-pill",
+            form: { data: { turbo_confirm: "Apagar este post?" } } %>
+    <% end %>
+    <% if post.user != current_user %>
+      <% if post.reported_by?(current_user) %>
+        <span class="ui-meta">Você denunciou este post</span>
+      <% else %>
+        <%= button_to "🚩 Denunciar", post_reports_path(post), class: "btn btn-link btn-sm text-danger text-decoration-none",
+              form: { data: { turbo_confirm: "Denunciar este post como falso ou impróprio?" } } %>
+      <% end %>
+    <% end %>
   </div>
 </article>

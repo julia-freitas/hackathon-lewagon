@@ -1,18 +1,22 @@
-<h2>Forgot your password?</h2>
+<div class="tm tm-auth">
+  <header class="tm-topo tm-topo-centro">
+    <div>
+      <h1 class="tm-marca">Alerta <span>Clima</span></h1>
+      <p class="tm-local">Esqueci minha senha</p>
+    </div>
+  </header>
 
-<%= simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
-  <%= f.error_notification %>
-
-  <div class="form-inputs">
-    <%= f.input :email,
-                required: true,
-                autofocus: true,
-                input_html: { autocomplete: "email" } %>
+  <div class="tm-bloco tm-form-card">
+    <%= simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post }) do |f| %>
+      <%= f.error_notification message: "Confira os campos abaixo." %>
+      <div class="form-inputs">
+        <%= f.input :email, label: "E-mail", required: true, autofocus: true, input_html: { autocomplete: "email" } %>
+      </div>
+      <div class="form-actions">
+        <%= f.button :submit, "Enviar instruções por e-mail", class: "tm-botao principal" %>
+      </div>
+    <% end %>
   </div>
 
-  <div class="form-actions">
-    <%= f.button :submit, "Send me password reset instructions" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+  <div class="tm-rodape tm-auth-links"><%= render "devise/shared/links" %></div>
+</div>

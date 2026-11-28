@@ -1,42 +1,76 @@
 // Pessoa 6 - pede permissão e inscreve o push (cenário 6.1)
+// Targets (opcionais): button (botão "Ativar notificações"), status (texto de aviso).
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static targets = ["button", "status"]
+
   connect() {
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/service-worker.js")
     }
+    this.#showCurrentState()
   }
 
   async subscribe() {
     if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-      alert("Este navegador não suporta notificações push. A tela Início vai mostrar o alerta mesmo assim.")
+      this.#say("Este navegador não suporta notificações. A tela Início mostra o alerta mesmo assim.")
       return
     }
 
-    const permission = await Notification.requestPermission()
-    if (permission !== "granted") return
+    try {
+      const permission = await Notification.requestPermission()
+      if (permission !== "granted") {
+        this.#say("Notificações bloqueadas. Libere nas configurações do navegador para receber avisos.")
+        return
+      }
+
+      const registration = await navigator.serviceWorker.ready
+      const subscription =
+        (await registration.pushManager.getSubscription()) ||
+        (await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: this.#vapidPublicKey()
+        }))
+
+      const response = await fetch("/push_subscriptions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({
+          endpoint: subscription.endpoint,
+          p256dh: this.#bufferToBase64Url(subscription.getKey("p256dh")),
+          auth: this.#bufferToBase64Url(subscription.getKey("auth"))
+        })
+      })
+
+      if (!response.ok) throw new Error(`push_subscriptions ${response.status}`)
+      this.#say("✅ Notificações ativadas neste aparelho.")
+      if (this.hasButtonTarget) this.buttonTarget.disabled = true
+    } catch (error) {
+      console.error(error)
+      this.#say("Não foi possível ativar as notificações agora. Tente de novo mais tarde.")
+    }
+  }
+
+  async #showCurrentState() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !this.hasStatusTarget) return
+    if (Notification.permission === "denied") {
+      this.#say("Notificações bloqueadas. Libere nas configurações do navegador para receber avisos.")
+      return
+    }
 
     const registration = await navigator.serviceWorker.ready
-    const subscription =
-      (await registration.pushManager.getSubscription()) ||
-      (await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: this.#vapidPublicKey()
-      }))
+    const existing = await registration.pushManager.getSubscription()
+    if (existing && Notification.permission === "granted") {
+      this.#say("✅ Notificações ativadas neste aparelho.")
+    }
+  }
 
-    await fetch("/push_subscriptions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content
-      },
-      body: JSON.stringify({
-        endpoint: subscription.endpoint,
-        p256dh: this.#bufferToBase64Url(subscription.getKey("p256dh")),
-        auth: this.#bufferToBase64Url(subscription.getKey("auth"))
-      })
-    })
+  #say(text) {
+    if (this.hasStatusTarget) this.statusTarget.textContent = text
   }
 
   #vapidPublicKey() {

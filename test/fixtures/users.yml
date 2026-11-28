@@ -11,3 +11,11 @@ other_user:
   username: outra
   neighborhood: vidigal
   risk_area: nenhum
+
+admin_user:
+  email: admin@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+  username: admin
+  neighborhood: rocinha
+  risk_area: nenhum
+  admin: true

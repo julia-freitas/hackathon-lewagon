@@ -1,5 +1,23 @@
-<%# Pessoa 1 %>
-<div class="container py-3">
-  <h1 class="h4">Histórico de alertas</h1>
-  <p class="text-muted">Pessoa 1: em construção.</p>
+<%# Pessoa 1 - histórico de alertas (cenário 1.6) %>
+<div class="tm">
+  <%= link_to "← Voltar ao perfil", profile_path, class: "tm-voltar" %>
+  <h1 class="tm-titulo-pagina">Histórico de alertas</h1>
+
+  <% if @alerts.empty? %>
+    <p class="tm-sem-alerta" role="status"><span class="icone">✅</span><span>Nenhum alerta criado ainda.</span></p>
+  <% else %>
+    <ul class="tm-dias-grade">
+      <% @alerts.each do |alert| %>
+        <li class="tm-dia">
+          <span class="tm-faixa <%= alert.level %>-bg" aria-hidden="true"></span>
+          <span class="icone" aria-hidden="true"><%= { "chuva" => "🌧️", "calor" => "🥵", "vento" => "💨" }.fetch(alert.kind, "⚠️") %></span>
+          <span>
+            <span class="titulo"><%= alert.kind.capitalize %> em <%= alert.neighborhood.name %></span>
+            <span class="resumo">Para <%= l(alert.starts_on, format: :short) %> · criado em <%= l(alert.created_at, format: :short) %></span>
+          </span>
+          <span class="tm-pilula <%= alert.level %>-bg"><%= alert.level.capitalize %></span>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
 </div>

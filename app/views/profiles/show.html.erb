@@ -1,13 +1,57 @@
-<%# Pessoa 3 %>
+<%# Pessoa 3 - aba Perfil (cenários 3.3 a 3.6) + ativar notificações (Pessoa 6, cenário 6.1) %>
 <div class="tm">
   <header class="tm-topo">
     <div>
       <h1 class="tm-marca">Perfil</h1>
-      <p class="tm-local"><%= current_user.email %></p>
+      <p class="tm-local"><%= current_user.username.presence || current_user.email %></p>
     </div>
   </header>
 
-  <p class="tm-aviso">Pessoa 3: em construção.</p>
+  <section class="tm-bloco">
+    <h2>👤 Meus dados</h2>
+    <ul class="tm-lista">
+      <li><span class="icone">✉️</span><span><%= current_user.email %><small class="detalhe">E-mail</small></span></li>
+      <li><span class="icone">📍</span>
+        <span>
+          <%= current_user.neighborhood&.name || "Bairro não escolhido" %>
+          <small class="detalhe"><%= current_user.street.presence || "Rua não informada" %></small>
+        </span>
+      </li>
+      <li><span class="icone">🏠</span><span><%= current_user.risk_area.presence&.capitalize || "Não informado" %><small class="detalhe">Onde você mora</small></span></li>
+      <% if current_user.phone.present? %>
+        <li><span class="icone">📞</span><span><%= current_user.phone %><small class="detalhe">Telefone</small></span></li>
+      <% end %>
+    </ul>
+    <% if current_user.neighborhood.nil? %>
+      <p class="tm-aviso">Escolha seu bairro para ver a previsão, o checklist e os abrigos mais perto de você.</p>
+    <% end %>
+    <%= link_to "Editar minha conta", edit_user_registration_path, class: "tm-botao leve" %>
+  </section>
+
+  <section class="tm-bloco" data-controller="push">
+    <h2>🔔 Avisos no celular</h2>
+    <p>Receba o alerta de chuva forte ou calor no seu bairro, mesmo com o app fechado.</p>
+    <p class="tm-aviso" data-push-target="status" role="status" aria-live="polite">
+      <%= ENV["VAPID_PUBLIC_KEY"].present? ? "Toque no botão e permita as notificações." : "Notificações ainda não estão configuradas neste servidor." %>
+    </p>
+    <button type="button" class="tm-botao principal" data-push-target="button" data-action="push#subscribe"
+            <%= "disabled" if ENV["VAPID_PUBLIC_KEY"].blank? %>>
+      Ativar notificações
+    </button>
+  </section>
+
+  <% if current_user.admin? %>
+    <section class="tm-bloco">
+      <h2>🛠️ Administração</h2>
+      <%= link_to "Histórico de alertas", admin_alerts_path, class: "tm-botao leve" %>
+      <%= link_to "Moderação do mural", moderation_path, class: "tm-botao leve" %>
+      <% if current_user.neighborhood %>
+        <%= button_to "⛈️ Simular tempestade (demonstração)", demo_storm_path, method: :post,
+                      form: { data: { turbo_confirm: "Isso cria um alerta vermelho de chuva em #{current_user.neighborhood.name} e envia a notificação. Continuar?" } },
+                      class: "tm-botao alerta" %>
+      <% end %>
+    </section>
+  <% end %>
 
   <%= button_to "Sair", destroy_user_session_path, method: :delete, class: "tm-botao leve" %>
 </div>

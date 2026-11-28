@@ -1,28 +1,30 @@
-<%# Pessoa 6 (cenário 6.3) %>
-<div class="container py-3">
-  <h1 class="h4 mb-3">Mapa</h1>
+<%# Pessoa 6 (cenário 6.3), no estilo dos pedidos de ajuda %>
+<% content_for :title, "Mapa · Alerta Clima" %>
+<div class="container py-3 ui-page" style="max-width: 720px">
+  <div class="ui-head">
+    <h1>Abrigos</h1>
+    <% if @neighborhood %><span class="badge text-bg-light border">📍 <%= @neighborhood.name %></span><% end %>
+  </div>
 
   <% if @neighborhood.nil? %>
-    <p class="text-muted">Cadastre seu bairro no perfil para ver os abrigos mais próximos.</p>
+    <div class="ui-card ui-empty"><span class="big" aria-hidden="true">📍</span>Cadastre seu bairro no perfil para ver os abrigos mais próximos.</div>
   <% elsif @shelters.empty? %>
-    <p class="text-muted">Nenhum abrigo cadastrado ainda.</p>
+    <div class="ui-card ui-empty"><span class="big" aria-hidden="true">🏠</span>Nenhum abrigo cadastrado ainda.</div>
   <% else %>
-    <p class="text-muted">Abrigos mais perto de <%= @neighborhood.name %>:</p>
-
-    <div class="list-group">
+    <p class="ui-meta">Os mais perto de <%= @neighborhood.name %>, do mais perto para o mais longe:</p>
+    <div class="list-group help-list">
       <% @shelters.each do |shelter| %>
-        <div class="list-group-item">
-          <div class="d-flex justify-content-between align-items-start gap-2">
-            <div>
-              <h2 class="h6 mb-1"><%= shelter.name %></h2>
-              <p class="mb-1 text-muted small"><%= shelter.address %></p>
-              <p class="mb-0 small">
-                <%= number_with_precision(shelter.distance_km_to(@neighborhood.latitude, @neighborhood.longitude), precision: 1) %> km
-                <% if shelter.phone.present? %> · <%= shelter.phone %><% end %>
-              </p>
+        <div class="list-group-item d-flex gap-3 py-3 align-items-center">
+          <span class="help-icon" style="background: #e6f0ff" aria-hidden="true">🏠</span>
+          <div class="flex-grow-1 min-w-0">
+            <div class="fw-semibold"><%= shelter.name %></div>
+            <div class="ui-meta"><%= shelter.address %></div>
+            <div class="ui-meta">
+              <span class="ui-pill"><%= number_with_precision(shelter.distance_km_to(@neighborhood.latitude, @neighborhood.longitude), precision: 1) %> km</span>
+              <% if shelter.phone.present? %> · 📞 <%= shelter.phone %><% end %>
             </div>
-            <%= link_to "Como chegar", shelter.directions_url, target: "_blank", rel: "noopener", class: "btn btn-sm btn-primary flex-shrink-0" %>
           </div>
+          <%= link_to "Como chegar", shelter.directions_url, target: "_blank", rel: "noopener", class: "btn btn-sm btn-primary rounded-pill flex-shrink-0" %>
         </div>
       <% end %>
     </div>
