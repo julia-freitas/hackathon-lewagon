@@ -1,5 +1,30 @@
-<%# Pessoa 6 %>
+<%# Pessoa 6 (cenário 6.3) %>
 <div class="container py-3">
-  <h1 class="h4">Mapa</h1>
-  <p class="text-muted">Pessoa 6: em construção.</p>
+  <h1 class="h4 mb-3">Mapa</h1>
+
+  <% if @neighborhood.nil? %>
+    <p class="text-muted">Cadastre seu bairro no perfil para ver os abrigos mais próximos.</p>
+  <% elsif @shelters.empty? %>
+    <p class="text-muted">Nenhum abrigo cadastrado ainda.</p>
+  <% else %>
+    <p class="text-muted">Abrigos mais perto de <%= @neighborhood.name %>:</p>
+
+    <div class="list-group">
+      <% @shelters.each do |shelter| %>
+        <div class="list-group-item">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div>
+              <h2 class="h6 mb-1"><%= shelter.name %></h2>
+              <p class="mb-1 text-muted small"><%= shelter.address %></p>
+              <p class="mb-0 small">
+                <%= number_with_precision(shelter.distance_km_to(@neighborhood.latitude, @neighborhood.longitude), precision: 1) %> km
+                <% if shelter.phone.present? %> · <%= shelter.phone %><% end %>
+              </p>
+            </div>
+            <%= link_to "Como chegar", shelter.directions_url, target: "_blank", rel: "noopener", class: "btn btn-sm btn-primary flex-shrink-0" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
 </div>
