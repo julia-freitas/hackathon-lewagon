@@ -1,6 +1,9 @@
 <%# Pessoa 4 %>
-<div class="container py-3">
-  <h1 class="h4">Novo post</h1>
-  <%= render "form", post: @post %>
-  <p class="mt-3"><%= link_to "Voltar ao mural", posts_path %></p>
+<div class="tm">
+  <%= link_to "‹ Voltar ao mural", posts_path, class: "tm-voltar" %>
+  <h1 class="tm-titulo-pagina">Novo post</h1>
+
+  <div class="tm-bloco tm-form-card">
+    <%= render "form", post: @post %>
+  </div>
 </div>
