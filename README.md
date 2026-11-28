@@ -60,15 +60,18 @@ A aplicação foi projetada para ajudar os moradores a:
 
 ## 👥 Público-alvo
 
-O público inicial são moradores de comunidades e regiões vulneráveis do Rio de Janeiro, incluindo:
+O Alerta Clima é destinado, inicialmente, aos moradores de comunidades e regiões em situação de vulnerabilidade socioambiental do Rio de Janeiro, especialmente em áreas suscetíveis a enchentes, deslizamentos e outros eventos climáticos extremos.
 
-- Rocinha;
-- Maré;
-- Complexo do Alemão;
-- Jacarezinho;
-- Cidade de Deus.
+A plataforma considera diferentes realidades sociais e necessidades de acessibilidade, incluindo:
 
-A proposta também considera idosos, pessoas com deficiência, famílias com crianças e pessoas com diferentes níveis de alfabetização e acesso à tecnologia.
+- Pessoas com deficiência;
+- Pessoas idosas;
+- Famílias com crianças;
+- Pessoas com diferentes níveis de alfabetização;
+- Pessoas com acesso limitado à internet e à tecnologia;
+- Moradores de áreas de risco socioambiental.
+
+Embora o projeto tenha como foco inicial o Rio de Janeiro, a proposta possui potencial de expansão para outras cidades e regiões do Brasil.
 
 ---
 
