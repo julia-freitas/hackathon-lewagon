@@ -1,5 +1,5 @@
 class User < ApplicationRecord
-  RISK_AREAS = ["morro", "rio", "rua que alaga", "nenhum"].freeze
+  RISK_AREAS = [ "morro", "rio", "rua que alaga", "nenhum" ].freeze
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable

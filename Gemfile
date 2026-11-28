@@ -58,5 +58,5 @@ gem "simple_form"
 gem "cloudinary"
 gem "web-push"
 gem "geocoder"
-gem "dotenv-rails", groups: [:development, :test]
+gem "dotenv-rails", groups: [ :development, :test ]
 gem "letter_opener", group: :development

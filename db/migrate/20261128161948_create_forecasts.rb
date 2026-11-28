@@ -13,6 +13,6 @@ class CreateForecasts < ActiveRecord::Migration[7.2]
 
       t.timestamps
     end
-    add_index :forecasts, [:neighborhood_id, :date], unique: true
+    add_index :forecasts, [ :neighborhood_id, :date ], unique: true
   end
 end
